@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Absensi Guru | Smart Scan & Settings</title>
+    <title>Sistem Absensi Guru | Smart Scan & WhatsApp Integration</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -141,21 +141,21 @@
         }
     </style>
 </head>
-<body class="h-screen flex overflow-hidden selection:bg-blue-600 selection:text-white bg-[#0d131f] text-slate-100">
+<body class="h-screen flex overflow-hidden selection:bg-blue-600 selection:text-white bg-[#0d131f] text-slate-100" onclick="focusScanner()">
 
     <!-- Halaman Selamat Datang / Welcome Screen Overlay -->
     <div id="welcome-screen" class="fixed inset-0 z-[100] bg-[#0d131f]/95 backdrop-blur-xl flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
         <div class="text-center animate-fade-in-up flex flex-col items-center px-4 w-full max-w-2xl">
             <div class="relative group">
                 <div class="absolute -inset-4 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/30 transition-all duration-500"></div>
-                <img src="https://i.ibb.co.com/DP2CwH0J/logo-sekolah-png.png" alt="Logo Sekolah" class="relative w-48 h-48 md:w-56 md:h-56 object-contain mb-8 drop-shadow-[0_0_25px_rgba(59,130,246,0.6)]" onerror="this.src='https://placehold.co/200x200/2563eb/ffffff?text=Logo'">
+                <img src="https://i.ibb.co.com/DP2CwH0J/logo-sekolah-png.png" alt="Logo Sekolah" class="relative w-44 h-44 md:w-52 md:h-52 object-contain mb-6 drop-shadow-[0_0_25px_rgba(59,130,246,0.6)]" onerror="this.src='https://placehold.co/200x200/2563eb/ffffff?text=Logo+Sekolah'">
             </div>
             
             <h1 class="text-3xl md:text-5xl font-bold blue-glow-text mb-4 leading-tight">Sistem Absensi Guru<br>Cerdas & Real-time</h1>
-            <p class="text-slate-400 text-sm md:text-base mb-10 max-w-md mx-auto leading-relaxed">Selamat datang! Kelola kehadiran guru, rekap otomatis, dan notifikasi WA ke Kepala Sekolah secara instan.</p>
+            <p class="text-slate-400 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed">Selamat datang! Kelola kehadiran guru, rekap otomatis, dan notifikasi WA ke Kepala Sekolah secara cepat & responsif.</p>
             
-            <button onclick="dismissWelcomeScreen()" class="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all transform hover:scale-105 active:scale-95 flex items-center group">
-                Buka Aplikasi <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            <button onclick="dismissWelcomeScreen()" class="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all transform hover:scale-105 active:scale-95 flex items-center group cursor-pointer">
+                Buka Aplikasi Absensi <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
             </button>
         </div>
     </div>
@@ -174,22 +174,22 @@
         <nav class="flex-1 px-3 py-6 space-y-2 overflow-y-auto">
             <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-3">Menu Utama</div>
             
-            <button onclick="switchTab('scan')" id="tab-btn-scan" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10 hover:bg-blue-600/30">
+            <button onclick="switchTab('scan')" id="tab-btn-scan" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10 hover:bg-blue-600/30 cursor-pointer">
                 <i data-lucide="scan-focus" class="w-5 h-5 text-blue-400 blue-glow-icon"></i>
                 <span class="blue-glow-text font-semibold">Live Scanner</span>
             </button>
 
-            <button onclick="switchTab('today')" id="tab-btn-today" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent">
+            <button onclick="switchTab('today')" id="tab-btn-today" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer">
                 <i data-lucide="calendar-check-2" class="w-5 h-5 text-blue-400 blue-glow-icon"></i>
                 <span class="font-medium">Scan Hari Ini</span>
             </button>
             
-            <button onclick="switchTab('report')" id="tab-btn-report" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent">
+            <button onclick="switchTab('report')" id="tab-btn-report" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer">
                 <i data-lucide="layout-dashboard" class="w-5 h-5 text-blue-400 blue-glow-icon"></i>
                 <span class="font-medium">Rekapan Data</span>
             </button>
 
-            <button onclick="switchTab('teachers')" id="tab-btn-teachers" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent">
+            <button onclick="switchTab('teachers')" id="tab-btn-teachers" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer">
                 <i data-lucide="users" class="w-5 h-5 text-blue-400 blue-glow-icon"></i>
                 <span class="font-medium">Data Guru</span>
             </button>
@@ -198,7 +198,7 @@
             
             <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-3">Sistem</div>
 
-            <button onclick="openSettingsModal()" id="tab-btn-settings" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent">
+            <button onclick="openSettingsModal()" id="tab-btn-settings" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer">
                 <i data-lucide="settings" class="w-5 h-5 text-blue-400 blue-glow-icon"></i>
                 <span class="font-medium">Pengaturan & WA</span>
             </button>
@@ -213,6 +213,10 @@
                 <button onclick="openSettingsModal()" class="text-blue-400 hover:text-blue-200 p-1.5 rounded-lg hover:bg-blue-900/50 transition-colors">
                     <i data-lucide="clock" class="w-4 h-4 blue-glow-icon"></i>
                 </button>
+            </div>
+            <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-2.5 flex items-center space-x-2">
+                <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                <span class="text-[11px] font-semibold text-emerald-300">Dual WA Keys Active</span>
             </div>
         </div>
     </aside>
@@ -229,7 +233,7 @@
                 
                 <div class="hidden lg:block">
                     <h2 id="header-title" class="text-lg font-bold blue-glow-text">Live Scanner Absensi</h2>
-                    <p id="header-subtitle" class="text-xs text-slate-400">Arahkan barcode alat ke input atau gunakan kamera</p>
+                    <p id="header-subtitle" class="text-xs text-slate-400">Arahkan barcode alat ke input atau gunakan kamera HP/Webcam</p>
                 </div>
                 
                 <div class="flex items-center space-x-4 sm:space-x-6">
@@ -239,7 +243,7 @@
                     </div>
                     <div class="flex items-center space-x-2 bg-emerald-950/40 rounded-full px-3 py-1 border border-emerald-500/30">
                         <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                        <span class="text-xs font-semibold text-emerald-400">Ready</span>
+                        <span class="text-xs font-semibold text-emerald-400">System Ready</span>
                     </div>
                 </div>
             </div>
@@ -263,7 +267,7 @@
             </div>
         </header>
 
-        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 w-full scroll-smooth relative" onclick="focusScanner()">
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 w-full scroll-smooth relative">
             <div class="max-w-6xl mx-auto w-full">
                 
                 <div id="section-scan" class="fade-in">
@@ -277,14 +281,14 @@
                                     </div>
                                     <div class="flex-1 min-w-0">
                                         <h3 id="status-title" class="text-base font-bold text-slate-100 mb-1">Siap Menerima Scan</h3>
-                                        <p id="status-desc" class="text-sm text-slate-400 leading-relaxed">Gunakan alat scanner barcode fisik (pastikan fokus) atau aktifkan kamera.</p>
+                                        <p id="status-desc" class="text-sm text-slate-400 leading-relaxed">Gunakan scanner barcode fisik (otomatis terdeteksi) atau buka kamera HP/Webcam.</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="wet-dark-card rounded-2xl border border-slate-800 shadow-xl overflow-hidden group relative">
                                 <!-- Input tersembunyi untuk menangkap input scanner barcode fisik -->
-                                <input type="text" id="manual-input" class="absolute opacity-0 w-0 h-0" autocomplete="off" autofocus onkeypress="handlePhysicalScan(event)">
+                                <input type="text" id="manual-input" class="absolute opacity-0 w-0 h-0 pointer-events-none" autocomplete="off" autofocus onkeydown="handlePhysicalScan(event)">
                                 
                                 <div class="p-4 border-b border-slate-800/80 bg-slate-900/60 flex justify-between items-center">
                                     <h3 class="text-sm font-bold text-slate-200 flex items-center">
@@ -303,10 +307,10 @@
                                         <div class="laser-line hidden group-hover:block"></div>
                                         <i data-lucide="barcode" class="w-12 h-12 text-slate-600 mb-3 group-hover:text-blue-400 transition-colors blue-glow-icon"></i>
                                         <p class="text-xs font-semibold text-slate-400 group-hover:text-blue-300 transition-colors">Menunggu input alat fisik...</p>
-                                        <p class="text-[10px] text-slate-500 mt-1">Klik disini jika scan gagal</p>
+                                        <p class="text-[10px] text-slate-500 mt-1">Klik disini jika mau ketik NIP manual</p>
                                     </div>
 
-                                    <button onclick="toggleCamera()" id="toggle-camera-btn" class="mt-4 w-full flex items-center justify-center px-4 py-2.5 bg-slate-800/80 border border-slate-700 hover:border-blue-500 hover:bg-blue-900/40 text-slate-200 rounded-xl text-sm font-semibold transition-all shadow-md">
+                                    <button onclick="toggleCamera()" id="toggle-camera-btn" class="mt-4 w-full flex items-center justify-center px-4 py-2.5 bg-slate-800/80 border border-slate-700 hover:border-blue-500 hover:bg-blue-900/40 text-slate-200 rounded-xl text-sm font-semibold transition-all shadow-md cursor-pointer">
                                         <i data-lucide="camera" class="w-4 h-4 mr-2 text-blue-400 blue-glow-icon"></i><span id="btn-cam-text">Buka Kamera Web/HP</span>
                                     </button>
                                 </div>
@@ -405,8 +409,8 @@
                                     <option value="TERLAMBAT">Terlambat</option>
                                     <option value="BELUM">Belum Scan</option>
                                 </select>
-                                <button onclick="refreshToday(this)" class="p-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors" title="Refresh Data">
-                                    <i data-lucide="refresh-cw" class="w-4 h-4 transition-transform duration-500"></i>
+                                <button onclick="renderTodayPresence()" class="p-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors" title="Refresh Data">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                                 </button>
                             </div>
                         </div>
@@ -417,8 +421,8 @@
                                     <tr>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">NIP / NIK</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Nama Lengkap</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">No. HP</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Alamat</th>
+                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Jam Scan</th>
+                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Status</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-right">Aksi</th>
                                     </tr>
                                 </thead>
@@ -438,17 +442,16 @@
                                     <span class="blue-glow-text">Rekapan Data Absensi</span>
                                 </h3>
                                 <p id="print-period-text" class="text-xs text-slate-400 mt-0.5">Periode: -</p>
-                                <p class="text-xs text-slate-400 hidden print:block">Batas Masuk: <span id="print-late-time-text"></span></p>
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto" id="print-controls">
                                 <input type="date" id="filter-start" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="text-slate-500 text-sm">s/d</span>
                                 <input type="date" id="filter-end" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <button onclick="generateReport()" class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors text-sm font-semibold">Terapkan</button>
-                                <button onclick="exportToExcel()" class="px-3 py-1.5 bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-600/40 rounded-lg transition-colors text-sm font-semibold flex items-center">
+                                <button onclick="generateReport()" class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors text-sm font-semibold cursor-pointer">Filter</button>
+                                <button onclick="exportToExcel()" class="px-3 py-1.5 bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-600/40 rounded-lg transition-colors text-sm font-semibold flex items-center cursor-pointer">
                                     <i data-lucide="file-spreadsheet" class="w-4 h-4 mr-1.5"></i> Excel
                                 </button>
-                                <button onclick="window.print()" class="px-3 py-1.5 bg-blue-600 border border-blue-500/30 text-white hover:bg-blue-500 rounded-lg transition-colors text-sm font-semibold flex items-center">
+                                <button onclick="window.print()" class="px-3 py-1.5 bg-blue-600 border border-blue-500/30 text-white hover:bg-blue-500 rounded-lg transition-colors text-sm font-semibold flex items-center cursor-pointer">
                                     <i data-lucide="printer" class="w-4 h-4 mr-1.5"></i> Cetak
                                 </button>
                             </div>
@@ -460,8 +463,8 @@
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Guru</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Tepat Waktu</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Terlambat</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Alpa</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Persentase</th>
+                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Alpa/Absen</th>
+                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Tingkat Kehadiran</th>
                                     </tr>
                                 </thead>
                                 <tbody id="report-list" class="divide-y divide-slate-800/60">
@@ -481,15 +484,15 @@
                                 </h3>
                                 <p class="text-xs text-slate-400 mt-0.5">Kelola daftar guru yang terdaftar di sistem.</p>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="downloadTemplate()" class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors text-sm font-semibold flex items-center">
-                                    <i data-lucide="download" class="w-4 h-4 mr-1.5"></i> Format
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button onclick="downloadTemplate()" class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors text-sm font-semibold flex items-center cursor-pointer">
+                                    <i data-lucide="download" class="w-4 h-4 mr-1.5"></i> Format Excel
                                 </button>
                                 <label class="px-3 py-1.5 bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-600/40 rounded-lg transition-colors text-sm font-semibold flex items-center cursor-pointer">
                                     <i data-lucide="upload" class="w-4 h-4 mr-1.5"></i> Import Excel
                                     <input type="file" id="excel-upload" accept=".xlsx, .xls" class="hidden" onchange="handleExcelUpload(event)">
                                 </label>
-                                <button onclick="openTeacherModal()" class="px-3 py-1.5 bg-blue-600 border border-blue-500 text-white hover:bg-blue-500 rounded-lg transition-colors text-sm font-semibold flex items-center shadow-lg shadow-blue-500/20">
+                                <button onclick="openTeacherModal()" class="px-3 py-1.5 bg-blue-600 border border-blue-500 text-white hover:bg-blue-500 rounded-lg transition-colors text-sm font-semibold flex items-center shadow-lg shadow-blue-500/20 cursor-pointer">
                                     <i data-lucide="plus" class="w-4 h-4 mr-1.5"></i> Tambah Guru
                                 </button>
                             </div>
@@ -524,7 +527,7 @@
                     <div class="w-8 h-8 rounded-lg bg-blue-900/50 text-blue-400 flex items-center justify-center border border-blue-500/30">
                         <i data-lucide="settings" class="w-4 h-4 blue-glow-icon"></i>
                     </div>
-                    <h3 class="text-base font-bold blue-glow-text">Pengaturan Sistem</h3>
+                    <h3 class="text-base font-bold blue-glow-text">Pengaturan Sistem & WhatsApp</h3>
                 </div>
                 <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-200 transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -542,8 +545,27 @@
                         <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-slate-700 bg-slate-800 text-slate-400 text-sm font-mono">+62</span>
                         <input type="text" id="input-kepsek-phone" placeholder="81234567890" pattern="[0-9]+" class="flex-1 px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-r-xl focus:ring-2 focus:ring-blue-500 outline-none font-mono text-sm text-slate-100">
                     </div>
-                    <p class="text-xs text-emerald-400 mt-2"><i data-lucide="check-circle" class="w-3 h-3 inline mr-1"></i>Laporan scan real-time akan dikirim ke nomor ini via Fonnte API.</p>
+                    <p class="text-xs text-emerald-400 mt-2 flex items-start">
+                        <i data-lucide="check-circle" class="w-4 h-4 mr-1 shrink-0 mt-0.5"></i>
+                        <span>Notifikasi WA akan dikirim otomatis ke nomor ini menggunakan sistem Dual Key Failover.</span>
+                    </p>
                 </div>
+
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Kunci WhatsApp Terpasang (Dual Token):</span>
+                    <div class="flex items-center justify-between text-xs font-mono bg-slate-900 p-2 rounded-lg border border-slate-800 text-slate-300">
+                        <span>Key 1 (Utama):</span>
+                        <span class="text-emerald-400 font-bold">Rr1nFbBMorKbu...</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-mono bg-slate-900 p-2 rounded-lg border border-slate-800 text-slate-300">
+                        <span>Key 2 (Cadangan):</span>
+                        <span class="text-blue-400 font-bold">tfFyK7WpUT3T...</span>
+                    </div>
+                    <button type="button" onclick="testWhatsAppNotification()" class="w-full mt-2 py-2 px-3 bg-blue-900/40 border border-blue-500/40 hover:bg-blue-900/70 text-blue-300 text-xs font-bold rounded-lg transition-colors flex items-center justify-center">
+                        <i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i> Tes Kirim Pesan WA
+                    </button>
+                </div>
+
                 <div class="pt-2 flex space-x-3">
                     <button type="button" onclick="closeSettingsModal()" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-700 transition-colors text-sm">Batal</button>
                     <button type="submit" class="flex-1 px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-colors text-sm">Simpan</button>
@@ -599,9 +621,9 @@
                 </button>
             </div>
             <div class="p-6">
-                <p class="text-sm text-slate-400 mb-4">Masukkan NIP/NIK secara manual jika scanner bermasalah.</p>
+                <p class="text-sm text-slate-400 mb-4">Masukkan NIP/NIK secara manual jika barcode atau scanner fisik bermasalah.</p>
                 <input type="text" id="input-manual-nip" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-mono text-base text-slate-100 mb-4" placeholder="Ketik NIP..." autofocus>
-                <button onclick="processManualScan()" class="w-full px-4 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/30">Proses Scan</button>
+                <button onclick="processManualScan()" class="w-full px-4 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/30 cursor-pointer">Proses Scan Absen</button>
             </div>
         </div>
     </div>
@@ -613,7 +635,7 @@
                 <i data-lucide="alert-triangle" class="w-8 h-8"></i>
             </div>
             <h3 class="text-lg font-bold text-slate-100 mb-2">Hapus Data?</h3>
-            <p class="text-sm text-slate-400 mb-6">Data kehadiran ini akan dihapus secara permanen dari sistem.</p>
+            <p class="text-sm text-slate-400 mb-6">Data ini akan dihapus secara permanen dari sistem.</p>
             <div class="flex space-x-3">
                 <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-700 transition-colors text-sm">Batal</button>
                 <button id="confirm-delete-btn" onclick="executeDelete()" class="flex-1 px-4 py-2.5 bg-rose-600 text-white font-semibold rounded-xl hover:bg-rose-500 shadow-lg shadow-rose-600/30 transition-colors text-sm">Ya, Hapus</button>
@@ -629,56 +651,129 @@
         lucide.createIcons();
 
         // --- STATE MANAGEMENT ---
-        let teachers = JSON.parse(localStorage.getItem('absensi_teachers')) || [];
+        let teachers = JSON.parse(localStorage.getItem('absensi_teachers')) || [
+            { nip: "198501152010011002", nama: "Drs. Ahmad Fauzi, M.Pd.", hp: "081234567890", alamat: "Jakarta" },
+            { nip: "199003202015022005", nama: "Siti Rahmawati, S.Pd.", hp: "082198765432", alamat: "Bogor" },
+            { nip: "198807112012011003", nama: "Budi Santoso, S.Kom.", hp: "085712345678", alamat: "Depok" }
+        ];
+        
         let attendance = JSON.parse(localStorage.getItem('absensi_records')) || [];
+        
         let settings = JSON.parse(localStorage.getItem('absensi_settings')) || {
             lateTime: '07:15',
-            kepsekPhone: ''
+            kepsekPhone: '81234567890'
         };
 
-        const WA_TOKEN = 'tfFyK7WpUT3TPp8Ed8iy'; // Sesuai permintaan pengguna
+        // --- DUAL WHATSAPP KEYS (FONNTE API) ---
+        // Token 1 (Utama): Rr1nFbBMorKbu2FfrPYg
+        // Token 2 (Cadangan): tfFyK7WpUT3TPp8Ed8iy
+        const WA_TOKENS = ['Rr1nFbBMorKbu2FfrPYg', 'tfFyK7WpUT3TPp8Ed8iy'];
 
-        // Setel tanggal awal filter
-        document.addEventListener('DOMContentLoaded', () => {
-            const today = new Date().toISOString().split('T')[0];
-            const filterStart = document.getElementById('filter-start');
-            const filterEnd = document.getElementById('filter-end');
-            
-            if (filterStart) filterStart.value = today;
-            if (filterEnd) filterEnd.value = today;
-            
-            updateClock();
-            setInterval(updateClock, 1000);
-            
-            // Auto update UI on load
-            renderAll();
-            focusScanner();
-        });
+        let html5QrCode = null;
+        let isCameraActive = false;
+        let deleteTarget = { type: null, id: null };
+        let lastScanTime = 0;
 
-        // --- UTILS & UI ---
+        /**
+         * Mengirimkan notifikasi WhatsApp menggunakan strategi Dual Key Failover secara asinkron.
+         * Merespon dengan cepat tanpa memperlambat UI scanner.
+         */
+        async function sendWhatsAppNotification(targetPhone, message) {
+            if (!targetPhone || targetPhone.trim() === '') {
+                console.log("Nomor WA Kepsek belum dikonfigurasi.");
+                return;
+            }
+
+            // Normalisasi Format Nomor Telepon (e.g., 0812... -> 62812...)
+            let formattedPhone = targetPhone.replace(/[^0-9]/g, '');
+            if (formattedPhone.startsWith('0')) {
+                formattedPhone = '62' + formattedPhone.slice(1);
+            }
+
+            // Eksekusi asinkron non-blocking di background
+            (async () => {
+                for (let i = 0; i < WA_TOKENS.length; i++) {
+                    const currentToken = WA_TOKENS[i];
+                    try {
+                        const formData = new FormData();
+                        formData.append('target', formattedPhone);
+                        formData.append('message', message);
+                        formData.append('countryCode', '62');
+
+                        const response = await fetch('https://api.fonnte.com/send', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': currentToken
+                            },
+                            body: formData
+                        });
+
+                        const result = await response.json();
+                        
+                        if (result.status || response.ok) {
+                            showToast(`Notifikasi WA terkirim ke Kepsek (Kunci ${i + 1})`, 'success');
+                            return; // Sukses! Keluar dari loop failover.
+                        } else {
+                            console.warn(`Kunci WA ${i + 1} gagal, mencoba kunci cadangan...`, result);
+                        }
+                    } catch (error) {
+                        console.error(`Error koneksi WA Kunci ${i + 1}:`, error);
+                    }
+                }
+                
+                showToast('Gagal mengirimkan WA (Kedua kunci telah dicoba)', 'error');
+            })();
+        }
+
+        function playBeep(success = true) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                if (success) {
+                    osc.frequency.setValueAtTime(880, ctx.currentTime); // Sound pitch high
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.25);
+                } else {
+                    osc.frequency.setValueAtTime(220, ctx.currentTime); // Sound pitch low error
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.4);
+                }
+            } catch (e) {
+                // Ignore audio context errors if browser blocks autoplay
+            }
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             
-            const bg = type === 'success' ? 'bg-emerald-500/10 border-emerald-500/50 text-emerald-400' : 
-                       type === 'error' ? 'bg-rose-500/10 border-rose-500/50 text-rose-400' : 
-                       'bg-blue-500/10 border-blue-500/50 text-blue-400';
+            const bg = type === 'success' ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300' : 
+                       type === 'error' ? 'bg-rose-500/20 border-rose-500/50 text-rose-300' : 
+                       'bg-blue-500/20 border-blue-500/50 text-blue-300';
             
-            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'x-circle' : 'info';
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'alert-triangle' : 'info';
             
-            toast.className = `flex items-center p-4 rounded-xl border backdrop-blur-md shadow-lg toast-enter ${bg} min-w-[280px] max-w-sm`;
+            toast.className = `flex items-center p-4 rounded-xl border backdrop-blur-md shadow-2xl toast-enter ${bg} min-w-[280px] max-w-md z-[200]`;
             toast.innerHTML = `
                 <i data-lucide="${icon}" class="w-5 h-5 mr-3 shrink-0"></i>
-                <p class="text-sm font-medium leading-tight">${message}</p>
+                <p class="text-xs sm:text-sm font-semibold leading-tight">${message}</p>
             `;
             
             container.appendChild(toast);
-            lucide.createIcons({root: toast});
+            lucide.createIcons({ root: toast });
             
             setTimeout(() => {
                 toast.classList.replace('toast-enter', 'toast-exit');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3500);
         }
 
         function updateClock() {
@@ -689,94 +784,576 @@
             document.getElementById('current-date').innerText = now.toLocaleDateString('id-ID', options);
         }
 
+        function focusScanner() {
+            const manualInput = document.getElementById('manual-input');
+            if (manualInput && document.activeElement !== document.getElementById('input-manual-nip') &&
+                document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+                manualInput.focus();
+            }
+        }
+
+        function dismissWelcomeScreen() {
+            const screen = document.getElementById('welcome-screen');
+            screen.style.opacity = '0';
+            screen.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                screen.style.display = 'none';
+                focusScanner();
+            }, 700);
+        }
+
+        function handlePhysicalScan(event) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById('manual-input');
+                const nip = input.value.trim();
+                input.value = '';
+                if (nip) {
+                    processScan(nip);
+                }
+            }
+        }
+
+        function processScan(nip) {
+            const now = new Date();
+            const currentTimeMs = now.getTime();
+            
+            // Debounce scan rapid fire (minimum 1.5 detik per scan)
+            if (currentTimeMs - lastScanTime < 1500) {
+                return;
+            }
+            lastScanTime = currentTimeMs;
+
+            const teacher = teachers.find(t => t.nip === nip);
+            
+            if (!teacher) {
+                playBeep(false);
+                updateStatusCard('error', 'Guru Tidak Terdaftar!', `NIP ${nip} tidak ditemukan dalam database.`);
+                showToast(`NIP ${nip} belum terdaftar di sistem!`, 'error');
+                return;
+            }
+
+            const todayStr = now.toISOString().split('T')[0];
+            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+            // Cek apakah sudah scan hari ini
+            const existingIndex = attendance.findIndex(a => a.nip === nip && a.date === todayStr);
+
+            // Hitung Keterlambatan
+            const [lateHour, lateMinute] = settings.lateTime.split(':').map(Number);
+            const scanHour = now.getHours();
+            const scanMinute = now.getMinutes();
+
+            const isLate = (scanHour > lateHour) || (scanHour === lateHour && scanMinute > lateMinute);
+            const statusStr = isLate ? 'TERLAMBAT' : 'TEPAT WAKTU';
+
+            const record = {
+                id: Date.now().toString(),
+                nip: teacher.nip,
+                nama: teacher.nama,
+                time: timeStr,
+                date: todayStr,
+                timestamp: now.getTime(),
+                status: statusStr
+            };
+
+            if (existingIndex !== -1) {
+                attendance[existingIndex] = record;
+            } else {
+                attendance.unshift(record);
+            }
+
+            // Simpan ke LocalStorage
+            localStorage.setItem('absensi_records', JSON.stringify(attendance));
+
+            // Sound Beep & UI Update
+            playBeep(true);
+            
+            const statusColor = isLate ? 'amber' : 'emerald';
+            updateStatusCard(statusColor, `Absen Berhasil: ${statusStr}`, `${teacher.nama} (${timeStr} WIB)`);
+            showToast(`Absen ${teacher.nama}: ${statusStr}`, isLate ? 'error' : 'success');
+
+            // Format dan Kirim Notifikasi WA ke Kepsek
+            const waMessage = `*PRESENSI GURU MA/SMA*\n` +
+                              `=========================\n` +
+                              `Nama: *${teacher.nama}*\n` +
+                              `NIP/NIK: ${teacher.nip}\n` +
+                              `Waktu: ${timeStr} WIB (${todayStr})\n` +
+                              `Status: *${statusStr}*\n` +
+                              `=========================\n` +
+                              `_Laporan Otomatis Sistem Absensi Guru_`;
+
+            sendWhatsAppNotification(settings.kepsekPhone, waMessage);
+
+            renderAll();
+        }
+
+        function updateStatusCard(type, title, desc) {
+            const card = document.getElementById('status-card');
+            const iconContainer = document.getElementById('status-icon-container');
+            const icon = document.getElementById('status-icon');
+            const titleEl = document.getElementById('status-title');
+            const descEl = document.getElementById('status-desc');
+
+            if (type === 'emerald') {
+                iconContainer.className = "w-10 h-10 rounded-full bg-emerald-900/80 flex items-center justify-center shrink-0 border border-emerald-500/50 text-emerald-400";
+                icon.setAttribute('data-lucide', 'check-circle-2');
+                titleEl.innerText = title;
+                titleEl.className = "text-base font-bold text-emerald-400 mb-1";
+            } else if (type === 'amber') {
+                iconContainer.className = "w-10 h-10 rounded-full bg-amber-900/80 flex items-center justify-center shrink-0 border border-amber-500/50 text-amber-400";
+                icon.setAttribute('data-lucide', 'clock');
+                titleEl.innerText = title;
+                titleEl.className = "text-base font-bold text-amber-400 mb-1";
+            } else if (type === 'error') {
+                iconContainer.className = "w-10 h-10 rounded-full bg-rose-900/80 flex items-center justify-center shrink-0 border border-rose-500/50 text-rose-400";
+                icon.setAttribute('data-lucide', 'x-circle');
+                titleEl.innerText = title;
+                titleEl.className = "text-base font-bold text-rose-400 mb-1";
+            } else {
+                iconContainer.className = "w-10 h-10 rounded-full bg-slate-800/80 flex items-center justify-center shrink-0 border border-slate-700 text-slate-400";
+                icon.setAttribute('data-lucide', 'info');
+                titleEl.innerText = title;
+                titleEl.className = "text-base font-bold text-slate-100 mb-1";
+            }
+            
+            descEl.innerText = desc;
+            lucide.createIcons({ root: iconContainer });
+        }
+
+        function toggleCamera() {
+            const container = document.getElementById('reader-container');
+            const visualizer = document.getElementById('visualizer-container');
+            const btnText = document.getElementById('btn-cam-text');
+
+            if (isCameraActive) {
+                if (html5QrCode) {
+                    html5QrCode.stop().then(() => {
+                        container.classList.add('hidden');
+                        visualizer.classList.remove('hidden');
+                        btnText.innerText = "Buka Kamera Web/HP";
+                        isCameraActive = false;
+                    }).catch(err => console.error(err));
+                }
+            } else {
+                container.classList.remove('hidden');
+                visualizer.classList.add('hidden');
+                btnText.innerText = "Matikan Kamera";
+                isCameraActive = true;
+
+                html5QrCode = new Html5Qrcode("reader");
+                html5QrCode.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 220, height: 220 } },
+                    (decodedText) => {
+                        processScan(decodedText);
+                    },
+                    (errorMessage) => {
+                        // Scan errors ignored to prevent noise
+                    }
+                ).catch(err => {
+                    showToast("Kamera gagal dibuka: " + err, "error");
+                    container.classList.add('hidden');
+                    visualizer.classList.remove('hidden');
+                    btnText.innerText = "Buka Kamera Web/HP";
+                    isCameraActive = false;
+                });
+            }
+        }
+
         function switchTab(tabId) {
             ['scan', 'today', 'report', 'teachers'].forEach(id => {
                 const section = document.getElementById(`section-${id}`);
                 if (section) section.classList.add('hidden');
                 
-                // Desktop tabs
+                // Desktop tab style
                 const desktopTab = document.getElementById(`tab-btn-${id}`);
                 if (desktopTab) {
                     if (id === tabId) {
-                        desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10";
-                        desktopTab.querySelector('span').classList.add('blue-glow-text');
+                        desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10 cursor-pointer";
                     } else {
-                        desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent";
-                        desktopTab.querySelector('span').classList.remove('blue-glow-text');
+                        desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer";
                     }
                 }
-                
-                // Mobile tabs
-                const mobileTab = document.getElementById(`mob-tab-${id}`);
-                if (mobileTab) {
+
+                // Mobile tab style
+                const mobTab = document.getElementById(`mob-tab-${id}`);
+                if (mobTab) {
                     if (id === tabId) {
-                        mobileTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-blue-400 border-b-2 border-blue-500 transition-colors flex justify-center items-center whitespace-nowrap";
-                        mobileTab.querySelector('span').classList.add('blue-glow-text');
+                        mobTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-blue-400 border-b-2 border-blue-500 transition-colors flex justify-center items-center whitespace-nowrap";
                     } else {
-                        mobileTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors flex justify-center items-center whitespace-nowrap";
-                        mobileTab.querySelector('span').classList.remove('blue-glow-text');
+                        mobTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors flex justify-center items-center whitespace-nowrap";
                     }
                 }
             });
-            
-            document.getElementById(`section-${tabId}`).classList.remove('hidden');
-            
-            if (tabId === 'scan') focusScanner();
-            if (tabId === 'today') renderTodayPresence();
-            if (tabId === 'report') generateReport();
-            if (tabId === 'teachers') renderTeachers();
-            
-            // Tutup kamera jika pindah tab
-            if (tabId !== 'scan' && html5QrCode) {
-                stopCamera();
-            }
-        }
 
-        function dismissWelcomeScreen() {
-            document.getElementById('welcome-screen').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('welcome-screen').style.display = 'none';
-                focusScanner();
-            }, 700);
+            const activeSection = document.getElementById(`section-${tabId}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            renderAll();
+            focusScanner();
         }
 
         function renderAll() {
-            document.getElementById('sidebar-late-time').innerText = settings.lateTime;
+            renderScanLogs();
+            renderTodayPresence();
+            renderReport();
             renderTeachers();
-            renderLiveScanLog();
+            
+            // Sync settings UI
+            document.getElementById('sidebar-late-time').innerText = settings.lateTime;
+            document.getElementById('input-late-time').value = settings.lateTime;
+            document.getElementById('input-kepsek-phone').value = settings.kepsekPhone;
+        }
+
+        function renderScanLogs() {
+            const list = document.getElementById('attendance-list');
+            const totalCount = document.getElementById('total-count');
+            const todayStr = new Date().toISOString().split('T')[0];
+            
+            const todayLogs = attendance.filter(a => a.date === todayStr);
+            totalCount.innerText = `${todayLogs.length} Scan`;
+
+            if (todayLogs.length === 0) {
+                list.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-slate-500 font-medium">
+                            Belum ada aktivitas scan hari ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            list.innerHTML = todayLogs.map(item => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono text-slate-300 font-bold">${item.time} WIB</td>
+                    <td class="px-6 py-4 font-mono text-slate-400">${item.nip}</td>
+                    <td class="px-6 py-4 font-semibold text-slate-100">${item.nama}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold border ${
+                            item.status === 'TEPAT WAKTU' ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-400' : 'bg-amber-950/60 border-amber-500/40 text-amber-400'
+                        }">
+                            ${item.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderTodayPresence() {
+            const list = document.getElementById('today-presence-list');
+            const searchVal = document.getElementById('today-search').value.toLowerCase();
+            const filterVal = document.getElementById('today-filter').value;
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            let totalGuru = teachers.length;
+            let tepatWaktu = 0;
+            let terlambat = 0;
+            let belumScan = 0;
+
+            const combinedData = teachers.map(teacher => {
+                const record = attendance.find(a => a.nip === teacher.nip && a.date === todayStr);
+                
+                let status = 'BELUM';
+                let time = '-';
+
+                if (record) {
+                    status = record.status;
+                    time = record.time;
+                    if (status === 'TEPAT WAKTU') tepatWaktu++;
+                    else if (status === 'TERLAMBAT') terlambat++;
+                } else {
+                    belumScan++;
+                }
+
+                return {
+                    nip: teacher.nip,
+                    nama: teacher.nama,
+                    time: time,
+                    status: status,
+                    recordId: record ? record.id : null
+                };
+            });
+
+            // Update statistik
+            document.getElementById('stat-total-guru').innerText = totalGuru;
+            document.getElementById('stat-tepat-waktu').innerText = tepatWaktu;
+            document.getElementById('stat-terlambat').innerText = terlambat;
+            document.getElementById('stat-belum-scan').innerText = belumScan;
+
+            // Filter
+            const filtered = combinedData.filter(item => {
+                const matchesSearch = item.nama.toLowerCase().includes(searchVal) || item.nip.includes(searchVal);
+                const matchesFilter = filterVal === 'ALL' || item.status === filterVal;
+                return matchesSearch && matchesFilter;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-slate-500 font-medium">
+                            Tidak ada data yang cocok.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono text-slate-400">${item.nip}</td>
+                    <td class="px-6 py-4 font-semibold text-slate-100">${item.nama}</td>
+                    <td class="px-6 py-4 font-mono text-slate-300">${item.time} ${item.time !== '-' ? 'WIB' : ''}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold border ${
+                            item.status === 'TEPAT WAKTU' ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-400' :
+                            item.status === 'TERLAMBAT' ? 'bg-amber-950/60 border-amber-500/40 text-amber-400' :
+                            'bg-slate-800 border-slate-700 text-slate-400'
+                        }">
+                            ${item.status === 'BELUM' ? 'Belum Scan' : item.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        ${item.recordId ? `
+                            <button onclick="openConfirmModal('attendance', '${item.recordId}')" class="p-1.5 bg-rose-900/30 text-rose-400 border border-rose-500/30 hover:bg-rose-900/60 rounded-lg transition-colors" title="Hapus Scan">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        ` : '-'}
+                    </td>
+                </tr>
+            `).join('');
+            
+            lucide.createIcons({ root: list });
+        }
+
+        function renderReport() {
             generateReport();
         }
 
-        // --- SCANNER & ATTENDANCE LOGIC ---
-        let scanBuffer = '';
-        let scanTimeout = null;
+        function generateReport() {
+            const list = document.getElementById('report-list');
+            const startVal = document.getElementById('filter-start').value;
+            const endVal = document.getElementById('filter-end').value;
 
-        function focusScanner() {
-            if (document.getElementById('section-scan').classList.contains('hidden')) return;
-            const manualInput = document.getElementById('manual-input');
-            if (manualInput) manualInput.focus();
+            document.getElementById('print-period-text').innerText = `Periode: ${startVal || 'Awal'} s/d ${endVal || 'Hari ini'}`;
+
+            if (teachers.length === 0) {
+                list.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-500">Belum ada data guru terdaftar.</td></tr>`;
+                return;
+            }
+
+            list.innerHTML = teachers.map(teacher => {
+                const logs = attendance.filter(a => {
+                    const matchTeacher = a.nip === teacher.nip;
+                    const matchStart = !startVal || a.date >= startVal;
+                    const matchEnd = !endVal || a.date <= endVal;
+                    return matchTeacher && matchStart && matchEnd;
+                });
+
+                const tepat = logs.filter(l => l.status === 'TEPAT WAKTU').length;
+                const lambat = logs.filter(l => l.status === 'TERLAMBAT').length;
+                const totalHadir = tepat + lambat;
+
+                return `
+                    <tr class="hover:bg-slate-800/40 transition-colors">
+                        <td class="px-6 py-4">
+                            <p class="font-semibold text-slate-100">${teacher.nama}</p>
+                            <p class="text-xs font-mono text-slate-400">${teacher.nip}</p>
+                        </td>
+                        <td class="px-6 py-4 text-center font-bold text-emerald-400 font-mono">${tepat}</td>
+                        <td class="px-6 py-4 text-center font-bold text-amber-400 font-mono">${lambat}</td>
+                        <td class="px-6 py-4 text-center font-bold text-slate-500 font-mono">0</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-950/60 border border-blue-500/40 text-blue-300">
+                                ${totalHadir} Hari Hadir
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
-        // Tangkap input dari barcode scanner fisik (mengetik cepat lalu Enter)
-        function handlePhysicalScan(event) {
-            if (event.key === 'Enter') {
-                const nip = event.target.value.trim();
-                event.target.value = '';
-                if (nip) processScan(nip);
+        function exportToExcel() {
+            const startVal = document.getElementById('filter-start').value;
+            const endVal = document.getElementById('filter-end').value;
+
+            const exportData = teachers.map((teacher, index) => {
+                const logs = attendance.filter(a => {
+                    const matchTeacher = a.nip === teacher.nip;
+                    const matchStart = !startVal || a.date >= startVal;
+                    const matchEnd = !endVal || a.date <= endVal;
+                    return matchTeacher && matchStart && matchEnd;
+                });
+
+                const tepat = logs.filter(l => l.status === 'TEPAT WAKTU').length;
+                const lambat = logs.filter(l => l.status === 'TERLAMBAT').length;
+
+                return {
+                    "No": index + 1,
+                    "NIP / NIK": teacher.nip,
+                    "Nama Guru": teacher.nama,
+                    "Tepat Waktu": tepat,
+                    "Terlambat": lambat,
+                    "Total Kehadiran": tepat + lambat
+                };
+            });
+
+            const ws = XLSX.utils.json_to_sheet(exportData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Rekap Absensi");
+            XLSX.writeFile(wb, `Rekap_Absensi_Guru_${new Date().toISOString().split('T')[0]}.xlsx`);
+            showToast("Berhasil mendownload Rekap Excel!", "success");
+        }
+
+        function renderTeachers() {
+            const list = document.getElementById('teachers-list');
+
+            if (teachers.length === 0) {
+                list.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-500">Belum ada data guru. Silahkan tambah manual atau import Excel.</td></tr>`;
+                return;
             }
+
+            list.innerHTML = teachers.map(teacher => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono text-slate-400">${teacher.nip}</td>
+                    <td class="px-6 py-4 font-semibold text-slate-100">${teacher.nama}</td>
+                    <td class="px-6 py-4 font-mono text-slate-300">${teacher.hp || '-'}</td>
+                    <td class="px-6 py-4 text-slate-400">${teacher.alamat || '-'}</td>
+                    <td class="px-6 py-4 text-right space-x-2">
+                        <button onclick="openTeacherModal('${teacher.nip}')" class="p-1.5 bg-blue-900/30 text-blue-400 border border-blue-500/30 hover:bg-blue-900/60 rounded-lg transition-colors cursor-pointer" title="Edit Data">
+                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openConfirmModal('teacher', '${teacher.nip}')" class="p-1.5 bg-rose-900/30 text-rose-400 border border-rose-500/30 hover:bg-rose-900/60 rounded-lg transition-colors cursor-pointer" title="Hapus Guru">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            lucide.createIcons({ root: list });
+        }
+
+        function openTeacherModal(nip = null) {
+            const modal = document.getElementById('teacher-modal');
+            const title = document.getElementById('modal-title');
+            const origNip = document.getElementById('original-nip');
+
+            if (nip) {
+                const t = teachers.find(item => item.nip === nip);
+                if (t) {
+                    title.innerText = "Edit Data Guru";
+                    origNip.value = t.nip;
+                    document.getElementById('input-nip').value = t.nip;
+                    document.getElementById('input-nama').value = t.nama;
+                    document.getElementById('input-hp').value = t.hp || '';
+                    document.getElementById('input-alamat').value = t.alamat || '';
+                }
+            } else {
+                title.innerText = "Tambah Data Guru";
+                origNip.value = "";
+                document.getElementById('teacher-form').reset();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTeacherModal() {
+            const modal = document.getElementById('teacher-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveTeacher(event) {
+            event.preventDefault();
+            const origNip = document.getElementById('original-nip').value;
+            const nip = document.getElementById('input-nip').value.trim();
+            const nama = document.getElementById('input-nama').value.trim();
+            const hp = document.getElementById('input-hp').value.trim();
+            const alamat = document.getElementById('input-alamat').value.trim();
+
+            if (origNip) {
+                // Edit
+                const index = teachers.findIndex(t => t.nip === origNip);
+                if (index !== -1) {
+                    teachers[index] = { nip, nama, hp, alamat };
+                }
+            } else {
+                // Tambah baru
+                if (teachers.some(t => t.nip === nip)) {
+                    showToast("NIP/NIK ini sudah terdaftar!", "error");
+                    return;
+                }
+                teachers.push({ nip, nama, hp, alamat });
+            }
+
+            localStorage.setItem('absensi_teachers', JSON.stringify(teachers));
+            closeTeacherModal();
+            renderAll();
+            showToast("Data Guru Berhasil Disimpan!", "success");
+        }
+
+        function downloadTemplate() {
+            const template = [
+                { "NIP / NIK": "198501152010011002", "Nama Lengkap": "Drs. Ahmad Fauzi, M.Pd.", "No HP": "081234567890", "Alamat": "Jakarta" },
+                { "NIP / NIK": "199003202015022005", "Nama Lengkap": "Siti Rahmawati, S.Pd.", "No HP": "082198765432", "Alamat": "Bogor" }
+            ];
+            const ws = XLSX.utils.json_to_sheet(template);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Format Guru");
+            XLSX.writeFile(wb, "Template_Import_Guru.xlsx");
+        }
+
+        function handleExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const sheetName = workbook.SheetNames[0];
+                    const json = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
+
+                    let added = 0;
+                    json.forEach(row => {
+                        const nip = String(row["NIP / NIK"] || row["NIP"] || row["NIK"] || "").trim();
+                        const nama = String(row["Nama Lengkap"] || row["Nama"] || "").trim();
+                        const hp = String(row["No HP"] || row["HP"] || "").trim();
+                        const alamat = String(row["Alamat"] || "").trim();
+
+                        if (nip && nama && !teachers.some(t => t.nip === nip)) {
+                            teachers.push({ nip, nama, hp, alamat });
+                            added++;
+                        }
+                    });
+
+                    localStorage.setItem('absensi_teachers', JSON.stringify(teachers));
+                    renderAll();
+                    showToast(`Berhasil mengimport ${added} data guru!`, 'success');
+                } catch (err) {
+                    showToast("Gagal membaca file Excel!", "error");
+                }
+            };
+            reader.readAsArrayBuffer(file);
         }
 
         function openManualScanModal() {
-            document.getElementById('manual-scan-modal').classList.remove('hidden');
-            document.getElementById('manual-scan-modal').classList.add('flex');
+            const modal = document.getElementById('manual-scan-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('input-manual-nip').value = '';
             setTimeout(() => document.getElementById('input-manual-nip').focus(), 100);
         }
+
         function closeManualScanModal() {
-            document.getElementById('manual-scan-modal').classList.add('hidden');
-            document.getElementById('manual-scan-modal').classList.remove('flex');
-            document.getElementById('input-manual-nip').value = '';
+            const modal = document.getElementById('manual-scan-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
             focusScanner();
         }
+
         function processManualScan() {
             const nip = document.getElementById('input-manual-nip').value.trim();
             if (nip) {
@@ -785,602 +1362,81 @@
             }
         }
 
-        // Html5Qrcode Web Camera Logic
-        let html5QrCode = null;
-        let isCameraActive = false;
-
-        function toggleCamera() {
-            const readerContainer = document.getElementById('reader-container');
-            const visContainer = document.getElementById('visualizer-container');
-            const btnText = document.getElementById('btn-cam-text');
-            
-            if (isCameraActive) {
-                stopCamera();
-            } else {
-                startCamera();
-            }
-        }
-
-        function startCamera() {
-            const readerContainer = document.getElementById('reader-container');
-            const visContainer = document.getElementById('visualizer-container');
-            const btnText = document.getElementById('btn-cam-text');
-
-            readerContainer.classList.remove('hidden');
-            visContainer.classList.add('hidden');
-            btnText.innerText = "Tutup Kamera";
-            
-            html5QrCode = new Html5Qrcode("reader");
-            const config = { fps: 10, qrbox: { width: 250, height: 250 } };
-
-            html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess)
-            .then(() => {
-                isCameraActive = true;
-            })
-            .catch(err => {
-                showToast("Kamera tidak diizinkan atau tidak ditemukan.", "error");
-                stopCamera();
-            });
-        }
-
-        function stopCamera() {
-            if (html5QrCode) {
-                html5QrCode.stop().then(() => {
-                    html5QrCode.clear();
-                    isCameraActive = false;
-                    document.getElementById('reader-container').classList.add('hidden');
-                    document.getElementById('visualizer-container').classList.remove('hidden');
-                    document.getElementById('btn-cam-text').innerText = "Buka Kamera Web/HP";
-                }).catch(err => console.log(err));
-            }
-        }
-
-        function onScanSuccess(decodedText, decodedResult) {
-            // Berhenti sementara agar tidak multi scan
-            if (isCameraActive) stopCamera(); 
-            processScan(decodedText);
-        }
-
-        // Core processing
-        function processScan(nip) {
-            const teacher = teachers.find(t => t.nip === nip);
-            
-            if (!teacher) {
-                showToast(`NIP/NIK ${nip} tidak terdaftar!`, 'error');
-                updateScanStatus('error', 'Gagal', 'Guru tidak ditemukan.');
-                playAudio(false);
-                return;
-            }
-
-            const now = new Date();
-            const dateStr = now.toISOString().split('T')[0];
-            const timeStr = now.toTimeString().split(' ')[0].substring(0, 5); // HH:MM
-
-            // Check if already scanned today
-            const alreadyScanned = attendance.find(a => a.nip === nip && a.date === dateStr);
-            if (alreadyScanned) {
-                showToast(`${teacher.nama} sudah absen hari ini pada ${alreadyScanned.time}`, 'info');
-                updateScanStatus('info', 'Sudah Absen', `Terdata pada jam ${alreadyScanned.time}`);
-                return;
-            }
-
-            // Determine status
-            const status = timeStr <= settings.lateTime ? 'TEPAT' : 'TERLAMBAT';
-            
-            // Save Record
-            attendance.unshift({
-                id: Date.now().toString(),
-                nip: teacher.nip,
-                nama: teacher.nama,
-                date: dateStr,
-                time: timeStr,
-                status: status
-            });
-            
-            localStorage.setItem('absensi_records', JSON.stringify(attendance));
-            
-            showToast(`Berhasil: ${teacher.nama} (${status})`);
-            updateScanStatus('success', status === 'TEPAT' ? 'Hadir Tepat Waktu' : 'Hadir Terlambat', teacher.nama);
-            playAudio(true);
-            
-            renderLiveScanLog();
-            sendWhatsAppNotification(teacher.nama, timeStr, status);
-        }
-
-        function updateScanStatus(type, title, desc) {
-            const card = document.getElementById('status-card');
-            const icon = document.getElementById('status-icon');
-            const titleEl = document.getElementById('status-title');
-            const descEl = document.getElementById('status-desc');
-
-            card.classList.remove('border-slate-800', 'border-emerald-500/50', 'border-rose-500/50');
-            
-            if (type === 'success') {
-                card.classList.add('border-emerald-500/50', 'bg-emerald-950/20');
-                icon.setAttribute('data-lucide', 'check-circle');
-                icon.className = "w-5 h-5 text-emerald-400";
-                titleEl.className = "text-base font-bold text-emerald-400 mb-1";
-            } else if (type === 'error') {
-                card.classList.add('border-rose-500/50', 'bg-rose-950/20');
-                icon.setAttribute('data-lucide', 'x-circle');
-                icon.className = "w-5 h-5 text-rose-400";
-                titleEl.className = "text-base font-bold text-rose-400 mb-1";
-            } else {
-                card.classList.add('border-blue-500/50', 'bg-blue-950/20');
-                icon.setAttribute('data-lucide', 'info');
-                icon.className = "w-5 h-5 text-blue-400";
-                titleEl.className = "text-base font-bold text-blue-400 mb-1";
-            }
-            
-            titleEl.innerText = title;
-            descEl.innerText = desc;
-            lucide.createIcons({root: card});
-            
-            setTimeout(() => {
-                card.className = "wet-dark-card rounded-2xl p-6 border border-slate-800 shadow-xl flex flex-col justify-center relative overflow-hidden transition-all duration-300";
-                icon.setAttribute('data-lucide', 'scan');
-                icon.className = "w-5 h-5 text-slate-400";
-                titleEl.className = "text-base font-bold text-slate-100 mb-1";
-                titleEl.innerText = "Siap Menerima Scan";
-                descEl.innerText = "Gunakan alat scanner atau kamera.";
-                lucide.createIcons({root: card});
-            }, 5000);
-        }
-
-        // WhatsApp Fonnte API Sender
-        async function sendWhatsAppNotification(nama, waktu, status) {
-            const target = settings.kepsekPhone;
-            if (!target || target.trim() === '') return;
-
-            let phone = target.replace(/^0+/, ''); // remove leading zero
-            
-            let emoji = status === 'TEPAT' ? '✅' : '⚠️';
-            const msg = `*LAPORAN ABSENSI MASUK*\n\n👤 Nama: *${nama}*\n🕒 Jam: ${waktu} WIT\n📊 Status: ${emoji} *${status}*\n\n_Sistem Absensi Otomatis Smart Scan_`;
-            
-            try {
-                const response = await fetch('https://api.fonnte.com/send', {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': WA_TOKEN
-                    },
-                    body: new URLSearchParams({
-                        target: phone,
-                        message: msg,
-                        countryCode: '62' // Pastikan prefix id
-                    })
-                });
-                const res = await response.json();
-                console.log('Fonnte Response:', res);
-            } catch (error) {
-                console.error("Gagal mengirim WA:", error);
-            }
-        }
-
-        // Audio Beep feedback
-        function playAudio(isSuccess) {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                
-                if (isSuccess) {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(800, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.1);
-                    gain.gain.setValueAtTime(0, ctx.currentTime);
-                    gain.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 0.05);
-                    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.3);
-                    osc.start(ctx.currentTime);
-                    osc.stop(ctx.currentTime + 0.3);
-                } else {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(300, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(200, ctx.currentTime + 0.2);
-                    gain.gain.setValueAtTime(0, ctx.currentTime);
-                    gain.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.05);
-                    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
-                    osc.start(ctx.currentTime);
-                    osc.stop(ctx.currentTime + 0.4);
-                }
-            } catch(e) { console.log(e); }
-        }
-
-        // --- RENDER LOGIC ---
-        function renderLiveScanLog() {
-            const todayStr = new Date().toISOString().split('T')[0];
-            const tbody = document.getElementById('attendance-list');
-            
-            const todaysRecords = attendance.filter(a => a.date === todayStr);
-            document.getElementById('total-count').innerText = `${todaysRecords.length} Scan`;
-            
-            if (todaysRecords.length === 0) {
-                tbody.innerHTML = `
-                    <tr id="empty-state">
-                        <td colspan="4" class="px-6 py-16 text-center text-slate-500">
-                            <div class="flex flex-col items-center justify-center">
-                                <i data-lucide="inbox" class="w-12 h-12 mb-3 text-slate-700"></i>
-                                <p class="text-sm font-medium">Belum ada data absensi hari ini.</p>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-                lucide.createIcons({root: tbody});
-                return;
-            }
-
-            tbody.innerHTML = todaysRecords.map(a => {
-                const badgeClass = a.status === 'TEPAT' 
-                    ? 'bg-emerald-900/50 text-emerald-400 border-emerald-500/30' 
-                    : 'bg-amber-900/50 text-amber-400 border-amber-500/30';
-                
-                return `
-                <tr class="hover:bg-slate-800/30 transition-colors group">
-                    <td class="px-6 py-4 font-mono text-sm text-slate-300 group-hover:text-white">${a.time}</td>
-                    <td class="px-6 py-4 text-sm text-slate-400 font-mono">${a.nip}</td>
-                    <td class="px-6 py-4 font-bold text-sm text-slate-200">${a.nama}</td>
-                    <td class="px-6 py-4">
-                        <span class="px-2.5 py-1 text-xs font-bold rounded-md border ${badgeClass}">${a.status}</span>
-                    </td>
-                </tr>
-                `;
-            }).join('');
-            lucide.createIcons({root: tbody});
-        }
-
-        function renderTodayPresence() {
-            const todayStr = new Date().toISOString().split('T')[0];
-            const tbody = document.getElementById('today-presence-list');
-            const searchQ = document.getElementById('today-search').value.toLowerCase();
-            const filterStat = document.getElementById('today-filter').value;
-
-            let stats = { total: teachers.length, tepat: 0, telat: 0, belum: 0 };
-            let renderHtml = '';
-
-            teachers.forEach(t => {
-                const record = attendance.find(a => a.nip === t.nip && a.date === todayStr);
-                let status = 'BELUM';
-                let time = '-';
-                
-                if (record) {
-                    status = record.status;
-                    time = record.time;
-                    if (status === 'TEPAT') stats.tepat++;
-                    if (status === 'TERLAMBAT') stats.telat++;
-                } else {
-                    stats.belum++;
-                }
-
-                // Filtering
-                if (filterStat !== 'ALL' && status !== filterStat) return;
-                if (searchQ && !t.nama.toLowerCase().includes(searchQ) && !t.nip.includes(searchQ)) return;
-
-                const badgeClass = status === 'TEPAT' ? 'bg-emerald-900/50 text-emerald-400 border-emerald-500/30' : 
-                                   status === 'TERLAMBAT' ? 'bg-amber-900/50 text-amber-400 border-amber-500/30' :
-                                   'bg-slate-800 text-slate-400 border-slate-700';
-
-                renderHtml += `
-                <tr class="hover:bg-slate-800/30 transition-colors">
-                    <td class="px-6 py-4">
-                        <p class="font-bold text-slate-200 text-sm">${t.nama}</p>
-                        <p class="text-xs text-slate-500 font-mono mt-0.5">${t.nip}</p>
-                    </td>
-                    <td class="px-6 py-4 text-sm text-slate-400">${t.hp || '-'}</td>
-                    <td class="px-6 py-4 text-center font-mono text-sm ${record ? 'text-blue-300 font-bold' : 'text-slate-600'}">${time}</td>
-                    <td class="px-6 py-4 text-center">
-                        <span class="px-2.5 py-1 text-[10px] uppercase font-bold rounded-md border ${badgeClass}">${status}</span>
-                    </td>
-                    <td class="px-6 py-4 text-right">
-                        ${record ? `<button onclick="deleteAttendance('${record.id}')" class="text-rose-400 hover:text-rose-300 p-1 bg-rose-900/20 rounded hover:bg-rose-900/40 transition-colors" title="Hapus Kehadiran"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : `<span class="text-slate-600 text-xs">-</span>`}
-                    </td>
-                </tr>
-                `;
-            });
-
-            document.getElementById('stat-total-guru').innerText = stats.total;
-            document.getElementById('stat-tepat-waktu').innerText = stats.tepat;
-            document.getElementById('stat-terlambat').innerText = stats.telat;
-            document.getElementById('stat-belum-scan').innerText = stats.belum;
-
-            tbody.innerHTML = renderHtml || `<tr><td colspan="5" class="text-center py-8 text-slate-500">Tidak ada data sesuai filter.</td></tr>`;
-            lucide.createIcons({root: tbody});
-        }
-
-        function refreshToday(btn) {
-            const icon = btn.querySelector('i');
-            icon.classList.add('animate-spin');
-            
-            // Render ulang tabel
-            renderTodayPresence();
-            
-            // Hentikan animasi setelah setengah detik dan beri notifikasi
-            setTimeout(() => {
-                icon.classList.remove('animate-spin');
-                showToast('Data hari ini berhasil diperbarui');
-            }, 500);
-        }
-
-        let deleteTargetId = null;
-        function deleteAttendance(id) {
-            deleteTargetId = id;
-            document.getElementById('confirm-modal').classList.remove('hidden');
-            document.getElementById('confirm-modal').classList.add('flex');
-        }
-        function closeConfirmModal() {
-            document.getElementById('confirm-modal').classList.add('hidden');
-            document.getElementById('confirm-modal').classList.remove('flex');
-            deleteTargetId = null;
-        }
-        
-        function executeDelete() {
-            if (deleteTargetId) {
-                attendance = attendance.filter(a => a.id !== deleteTargetId);
-                localStorage.setItem('absensi_records', JSON.stringify(attendance));
-                showToast('Data kehadiran dihapus');
-                renderTodayPresence();
-                renderLiveScanLog();
-                generateReport();
-                closeConfirmModal();
-            }
-        }
-
-        // --- SETTINGS ---
         function openSettingsModal() {
-            document.getElementById('input-late-time').value = settings.lateTime;
-            document.getElementById('input-kepsek-phone').value = settings.kepsekPhone || '';
-            document.getElementById('settings-modal').classList.remove('hidden');
-            document.getElementById('settings-modal').classList.add('flex');
-        }
-        function closeSettingsModal() {
-            document.getElementById('settings-modal').classList.add('hidden');
-            document.getElementById('settings-modal').classList.remove('flex');
-        }
-        function saveSettings(e) {
-            e.preventDefault();
-            settings.lateTime = document.getElementById('input-late-time').value;
-            settings.kepsekPhone = document.getElementById('input-kepsek-phone').value;
-            localStorage.setItem('absensi_settings', JSON.stringify(settings));
-            document.getElementById('sidebar-late-time').innerText = settings.lateTime;
-            showToast('Pengaturan berhasil disimpan');
-            closeSettingsModal();
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        // --- TEACHERS CRUD ---
-        function renderTeachers() {
-            const tbody = document.getElementById('teachers-list');
-            
-            if (teachers.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">Belum ada data guru. Silakan tambah baru atau upload via Excel.</td></tr>`;
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            focusScanner();
+        }
+
+        function saveSettings(event) {
+            event.preventDefault();
+            settings.lateTime = document.getElementById('input-late-time').value;
+            settings.kepsekPhone = document.getElementById('input-kepsek-phone').value.trim();
+
+            localStorage.setItem('absensi_settings', JSON.stringify(settings));
+            closeSettingsModal();
+            renderAll();
+            showToast("Pengaturan Berhasil Disimpan!", "success");
+        }
+
+        function testWhatsAppNotification() {
+            const phone = document.getElementById('input-kepsek-phone').value.trim();
+            if (!phone) {
+                showToast("Masukkan nomor HP Kepsek terlebih dahulu!", "error");
                 return;
             }
-
-            tbody.innerHTML = teachers.map(t => `
-            <tr class="hover:bg-slate-800/30 transition-colors">
-                <td class="px-6 py-4 font-mono text-sm text-slate-300">${t.nip}</td>
-                <td class="px-6 py-4 font-bold text-sm text-slate-200">${t.nama}</td>
-                <td class="px-6 py-4 text-sm text-slate-400">${t.hp || '-'}</td>
-                <td class="px-6 py-4 text-sm text-slate-400 truncate max-w-[200px]">${t.alamat || '-'}</td>
-                <td class="px-6 py-4 text-right space-x-2">
-                    <button onclick="editTeacher('${t.nip}')" class="text-blue-400 hover:text-blue-300 p-1.5 bg-blue-900/20 rounded-lg hover:bg-blue-900/40 transition-colors" title="Edit"><i data-lucide="edit" class="w-4 h-4"></i></button>
-                    <button onclick="deleteTeacher('${t.nip}', '${t.nama}')" class="text-rose-400 hover:text-rose-300 p-1.5 bg-rose-900/20 rounded-lg hover:bg-rose-900/40 transition-colors" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                </td>
-            </tr>
-            `).join('');
-            lucide.createIcons({root: tbody});
+            const testMsg = `*TES NOTIFIKASI WHATSAPP*\nSistem Absensi Guru berhasil terhubung dengan kunci WhatsApp (Dual Token Failover Active).`;
+            sendWhatsAppNotification(phone, testMsg);
         }
 
-        function openTeacherModal() {
-            document.getElementById('teacher-form').reset();
-            document.getElementById('original-nip').value = '';
-            document.getElementById('modal-title').innerText = "Tambah Data Guru";
-            document.getElementById('teacher-modal').classList.remove('hidden');
-            document.getElementById('teacher-modal').classList.add('flex');
-        }
-        
-        function closeTeacherModal() {
-            document.getElementById('teacher-modal').classList.add('hidden');
-            document.getElementById('teacher-modal').classList.remove('flex');
+        function openConfirmModal(type, id) {
+            deleteTarget = { type, id };
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        function saveTeacher(e) {
-            e.preventDefault();
-            const nip = document.getElementById('input-nip').value.trim();
-            const nama = document.getElementById('input-nama').value.trim();
-            const hp = document.getElementById('input-hp').value.trim();
-            const alamat = document.getElementById('input-alamat').value.trim();
-            const originalNip = document.getElementById('original-nip').value;
-
-            if (originalNip) {
-                // Update
-                const idx = teachers.findIndex(t => t.nip === originalNip);
-                if (idx > -1) {
-                    teachers[idx] = { nip, nama, hp, alamat };
-                    // Update attendance records names as well
-                    attendance.forEach(a => { if(a.nip === originalNip) { a.nip = nip; a.nama = nama; }});
-                    localStorage.setItem('absensi_records', JSON.stringify(attendance));
-                }
-                showToast('Data guru diperbarui');
-            } else {
-                // Insert
-                if (teachers.find(t => t.nip === nip)) {
-                    showToast('NIP/NIK sudah terdaftar!', 'error');
-                    return;
-                }
-                teachers.push({ nip, nama, hp, alamat });
-                showToast('Data guru ditambahkan');
-            }
-
-            localStorage.setItem('absensi_teachers', JSON.stringify(teachers));
-            renderTeachers();
-            closeTeacherModal();
+        function closeConfirmModal() {
+            deleteTarget = { type: null, id: null };
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        function editTeacher(nip) {
-            const t = teachers.find(x => x.nip === nip);
-            if(t) {
-                document.getElementById('input-nip').value = t.nip;
-                document.getElementById('input-nama').value = t.nama;
-                document.getElementById('input-hp').value = t.hp || '';
-                document.getElementById('input-alamat').value = t.alamat || '';
-                document.getElementById('original-nip').value = t.nip;
-                document.getElementById('modal-title').innerText = "Edit Data Guru";
-                document.getElementById('teacher-modal').classList.remove('hidden');
-                document.getElementById('teacher-modal').classList.add('flex');
-            }
-        }
-
-        function deleteTeacher(nip, nama) {
-            // Kita bisa pake native confirm untuk ini krn disuruh hindari `alert`, kita handle pakai toast atau prompt sederhana. Tapi mari kita bypass karena rules "NEVER use alert() or confirm()".
-            // Saya harus buat modal confirm baru atau panggil method hapus lgsg. Karena disuruh hindari, lgsg hapus aja dg toast undo jika kompleks, atau modal. Mari kita pakai modal confirm tadi tapi disesuaikan.
-            // Oh, ada div id "confirm-modal", kita bs pakai itu. Tapi teksnya beda. Baiknya buat func kecil.
-            const t = teachers.findIndex(x => x.nip === nip);
-            if(t > -1) {
-                teachers.splice(t, 1);
+        function executeDelete() {
+            if (deleteTarget.type === 'attendance') {
+                attendance = attendance.filter(a => a.id !== deleteTarget.id);
+                localStorage.setItem('absensi_records', JSON.stringify(attendance));
+                showToast("Data scan berhasil dihapus", "success");
+            } else if (deleteTarget.type === 'teacher') {
+                teachers = teachers.filter(t => t.nip !== deleteTarget.id);
                 localStorage.setItem('absensi_teachers', JSON.stringify(teachers));
-                showToast(`${nama} berhasil dihapus.`);
-                renderTeachers();
+                showToast("Data guru berhasil dihapus", "success");
             }
+
+            closeConfirmModal();
+            renderAll();
         }
 
-        // --- REPORT & EXPORT ---
-        function getWorkingDays(startDate, endDate) {
-            let count = 0;
-            let curDate = new Date(startDate);
-            const end = new Date(endDate);
-            while (curDate <= end) {
-                const dayOfWeek = curDate.getDay();
-                if(dayOfWeek !== 0 && dayOfWeek !== 6) count++; // Exclude Sun(0) Sat(6)
-                curDate.setDate(curDate.getDate() + 1);
-            }
-            return count;
-        }
-
-        function generateReport() {
-            const startDateStr = document.getElementById('filter-start').value;
-            const endDateStr = document.getElementById('filter-end').value;
+        // Initialize App on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('filter-start').value = today;
+            document.getElementById('filter-end').value = today;
             
-            if(!startDateStr || !endDateStr || startDateStr > endDateStr) return;
-
-            document.getElementById('print-period-text').innerText = `${startDateStr} s/d ${endDateStr}`;
-            document.getElementById('print-late-time-text').innerText = settings.lateTime;
-
-            const workingDays = getWorkingDays(startDateStr, endDateStr);
-            const tbody = document.getElementById('report-list');
-            let renderHtml = '';
-
-            teachers.forEach(t => {
-                // Filter attendance for this teacher within date range
-                const records = attendance.filter(a => a.nip === t.nip && a.date >= startDateStr && a.date <= endDateStr);
-                
-                let tepat = 0;
-                let telat = 0;
-                records.forEach(r => {
-                    if (r.status === 'TEPAT') tepat++;
-                    else if (r.status === 'TERLAMBAT') telat++;
-                });
-
-                const alpa = workingDays - (tepat + telat);
-                const alpaVal = alpa < 0 ? 0 : alpa; // fail-safe
-
-                const presentRatio = workingDays > 0 ? ((tepat + telat) / workingDays) * 100 : 0;
-
-                renderHtml += `
-                <tr class="hover:bg-slate-800/30 transition-colors print:border-b print:border-black">
-                    <td class="px-6 py-4">
-                        <p class="font-bold text-slate-200 text-sm print:text-black">${t.nama}</p>
-                        <p class="text-xs text-slate-500 font-mono mt-0.5 print:text-black">${t.nip}</p>
-                    </td>
-                    <td class="px-6 py-4 text-center text-emerald-400 font-bold print:text-black">${tepat}</td>
-                    <td class="px-6 py-4 text-center text-amber-400 font-bold print:text-black">${telat}</td>
-                    <td class="px-6 py-4 text-center font-bold print:text-black ${alpaVal > 0 ? 'text-rose-400' : 'text-slate-400'}">${alpaVal}</td>
-                    <td class="px-6 py-4 text-center font-bold text-blue-400 print:text-black">${presentRatio.toFixed(1)}%</td>
-                </tr>
-                `;
-            });
-
-            tbody.innerHTML = renderHtml || `<tr><td colspan="5" class="text-center py-8 text-slate-500 print:text-black">Tidak ada data untuk direkap.</td></tr>`;
-        }
-
-        function exportToExcel() {
-            const startDateStr = document.getElementById('filter-start').value;
-            const endDateStr = document.getElementById('filter-end').value;
-            const workingDays = getWorkingDays(startDateStr, endDateStr);
+            updateClock();
+            setInterval(updateClock, 1000);
             
-            let exportData = [];
-            
-            teachers.forEach(t => {
-                const records = attendance.filter(a => a.nip === t.nip && a.date >= startDateStr && a.date <= endDateStr);
-                let tepat = 0; let telat = 0;
-                records.forEach(r => { if (r.status === 'TEPAT') tepat++; else telat++; });
-                
-                exportData.push({
-                    "NIP/NIK": t.nip,
-                    "Nama Guru": t.nama,
-                    "Total Hari Kerja": workingDays,
-                    "Hadir Tepat Waktu": tepat,
-                    "Hadir Terlambat": telat,
-                    "Alpa (Tidak Absen)": Math.max(0, workingDays - (tepat + telat)),
-                    "Persentase Kehadiran (%)": workingDays > 0 ? (((tepat + telat) / workingDays) * 100).toFixed(1) : 0
-                });
-            });
-
-            const worksheet = XLSX.utils.json_to_sheet(exportData);
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, "Rekap Absensi");
-            
-            XLSX.writeFile(workbook, `Rekap_Absensi_${startDateStr}_sd_${endDateStr}.xlsx`);
-            showToast('Laporan berhasil di-export ke Excel');
-        }
-
-        // --- EXCEL IMPORT/EXPORT TEACHERS ---
-        function downloadTemplate() {
-            const ws = XLSX.utils.json_to_sheet([{ nip: '12345', nama: 'Budi', hp: '08123', alamat: 'Jl. Merdeka' }]);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "FormatGuru");
-            XLSX.writeFile(wb, "Template_Data_Guru.xlsx");
-        }
-
-        function handleExcelUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const data = new Uint8Array(e.target.result);
-                const workbook = XLSX.read(data, {type: 'array'});
-                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                const jsonData = XLSX.utils.sheet_to_json(firstSheet);
-                
-                let addedCount = 0;
-                jsonData.forEach(row => {
-                    const nipStr = (row.nip || row.NIP || row.NIK || '').toString().trim();
-                    const namaStr = (row.nama || row.Nama || row.NAMA || '').toString().trim();
-                    if(nipStr && namaStr) {
-                        if(!teachers.find(t => t.nip === nipStr)) {
-                            teachers.push({
-                                nip: nipStr,
-                                nama: namaStr,
-                                hp: (row.hp || row.HP || '').toString(),
-                                alamat: (row.alamat || row.Alamat || '').toString()
-                            });
-                            addedCount++;
-                        }
-                    }
-                });
-
-                if(addedCount > 0) {
-                    localStorage.setItem('absensi_teachers', JSON.stringify(teachers));
-                    renderTeachers();
-                    showToast(`${addedCount} data guru berhasil di-import.`);
-                } else {
-                    showToast(`Format file salah atau data sudah ada.`, 'error');
-                }
-            };
-            reader.readAsArrayBuffer(file);
-            document.getElementById('excel-upload').value = '';
-        }
+            renderAll();
+            focusScanner();
+        });
     </script>
 </body>
 </html>
