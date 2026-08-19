@@ -9,11 +9,10 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0d131f; /* Abu-abu basah / Deep wet slate charcoal */
+            background-color: #0d131f;
             color: #f1f5f9;
             overflow-x: hidden;
         }
@@ -21,7 +20,6 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Luxury Blue Glow Effect */
         .blue-glow-text {
             color: #ffffff !important;
             text-shadow: 0 0 8px rgba(59, 130, 246, 0.9), 0 0 16px rgba(37, 99, 235, 0.6), 0 0 24px rgba(29, 78, 216, 0.4);
@@ -32,14 +30,12 @@
             filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
         }
 
-        /* Wet Glass Dark Cards */
         .wet-dark-card {
             background-color: rgba(15, 23, 42, 0.85) !important;
             backdrop-filter: blur(12px);
             border-color: rgba(51, 65, 85, 0.6) !important;
         }
 
-        /* Scanning laser animation */
         .laser-line {
             position: absolute;
             width: 100%;
@@ -56,7 +52,6 @@
             100% { top: 100%; }
         }
 
-        /* Toast animation */
         .toast-enter {
             animation: slideIn 0.3s ease-out forwards;
         }
@@ -73,7 +68,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Custom camera container */
         #reader video {
             object-fit: cover !important;
             border-radius: 0.75rem;
@@ -87,7 +81,6 @@
             display: none !important;
         }
         
-        /* Custom Scrollbar Dark Mode */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -103,9 +96,8 @@
             background: #475569; 
         }
 
-        /* Mode Cetak (Print Styles) */
         @media print {
-            aside, header, #toast-container, #print-controls, #teacher-modal, #settings-modal, #detail-modal, .print\:hidden {
+            aside, header, #toast-container, #print-controls, #teacher-modal, #settings-modal, #detail-modal, #manual-scan-modal, .print\:hidden {
                 display: none !important;
             }
 
@@ -142,19 +134,16 @@
 </head>
 <body class="h-screen flex overflow-hidden selection:bg-blue-600 selection:text-white bg-[#0d131f] text-slate-100">
 
-    <!-- Sidebar (Desktop) -->
     <aside class="w-64 shrink-0 bg-[#0f172a]/90 backdrop-blur-md border-r border-slate-800/80 flex-col z-20 hidden lg:flex shadow-2xl">
-        <!-- Logo -->
         <div class="h-16 flex items-center px-6 border-b border-slate-800/80">
             <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center mr-3 shrink-0 shadow-lg shadow-blue-500/30 blue-glow-icon">
                 <i data-lucide="scan-line" class="text-white w-5 h-5"></i>
             </div>
             <div>
-                <h1 class="text-lg font-bold blue-glow-text tracking-wide">Eduscan</h1>
+                <h1 class="text-lg font-bold blue-glow-text tracking-wide truncate" title="Absensi Guru Cerdas">Absensi Guru Cerdas</h1>
             </div>
         </div>
         
-        <!-- Navigation Menu -->
         <nav class="flex-1 px-3 py-6 space-y-2 overflow-y-auto">
             <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-3">Menu Utama</div>
             
@@ -188,7 +177,6 @@
             </button>
         </nav>
 
-        <!-- Bottom Profile & Late Time Banner -->
         <div class="p-4 border-t border-slate-800/80 bg-slate-900/40 space-y-3">
             <div class="bg-blue-950/40 border border-blue-500/30 rounded-xl p-3 flex items-center justify-between shadow-inner">
                 <div>
@@ -213,27 +201,23 @@
         </div>
     </aside>
 
-    <!-- Main Content Wrapper -->
     <div class="flex-1 flex flex-col h-screen relative overflow-hidden bg-[#0d131f]">
         
         <header class="bg-[#0f172a]/95 backdrop-blur-md sticky top-0 z-10 border-b border-slate-800/80 shrink-0 shadow-lg">
             <div class="px-4 sm:px-6 h-16 flex items-center justify-between">
                 
-                <!-- Mobile Logo -->
                 <div class="lg:hidden flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center blue-glow-icon shadow-md shadow-blue-500/20">
+                    <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center blue-glow-icon shadow-md shadow-blue-500/20 shrink-0">
                         <i data-lucide="scan-line" class="text-white w-4 h-4"></i>
                     </div>
-                    <h1 class="text-base font-bold blue-glow-text">Eduscan</h1>
+                    <h1 class="text-base font-bold blue-glow-text truncate" title="Absensi Guru Cerdas">Absensi Guru Cerdas</h1>
                 </div>
                 
-                <!-- Desktop Header Title -->
                 <div class="hidden lg:block">
                     <h2 id="header-title" class="text-lg font-bold blue-glow-text">Live Scanner Absensi</h2>
                     <p id="header-subtitle" class="text-xs text-slate-400">Arahkan barcode alat ke input atau gunakan kamera</p>
                 </div>
                 
-                <!-- Global Status & Clock -->
                 <div class="flex items-center space-x-4 sm:space-x-6">
                     <div class="text-right hidden sm:block">
                         <div id="current-time" class="text-sm font-bold text-slate-100 font-mono tracking-wider">00:00:00</div>
@@ -246,7 +230,6 @@
                 </div>
             </div>
             
-            <!-- Mobile Navigation Tabs -->
             <div class="lg:hidden flex border-t border-slate-800/80 bg-[#0f172a] overflow-x-auto">
                 <button onclick="switchTab('scan')" id="mob-tab-scan" class="flex-1 py-3 px-2 text-xs font-semibold text-blue-400 border-b-2 border-blue-500 transition-colors flex justify-center items-center whitespace-nowrap">
                     <i data-lucide="scan" class="w-4 h-4 mr-1.5 blue-glow-icon"></i> <span class="blue-glow-text">Live Scan</span>
@@ -263,16 +246,13 @@
             </div>
         </header>
 
-        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 w-full scroll-smooth">
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 w-full scroll-smooth relative">
             <div class="max-w-6xl mx-auto w-full">
                 
-                <!-- SECTION 1: SCANNER -->
                 <div id="section-scan" class="fade-in">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        <!-- Left Panel: Scanner Logic & Status -->
                         <div class="lg:col-span-4 space-y-6">
                             
-                            <!-- Status Card -->
                             <div id="status-card" class="wet-dark-card rounded-2xl p-6 border border-slate-800 shadow-xl flex flex-col justify-center relative overflow-hidden transition-all duration-300">
                                 <div class="flex items-start space-x-4">
                                     <div id="status-icon-container" class="w-10 h-10 rounded-full bg-slate-800/80 flex items-center justify-center shrink-0 border border-slate-700">
@@ -286,9 +266,7 @@
                                 </div>
                             </div>
 
-                            <!-- Camera/Scanner Module -->
-                            <div class="wet-dark-card rounded-2xl border border-slate-800 shadow-xl overflow-hidden group relative cursor-pointer">
-                                <!-- Hidden input to catch physical barcode scanner keypresses -->
+                            <div class="wet-dark-card rounded-2xl border border-slate-800 shadow-xl overflow-hidden group relative">
                                 <input type="text" id="manual-input" class="absolute opacity-0 w-0 h-0" autocomplete="off" autofocus>
                                 
                                 <div class="p-4 border-b border-slate-800/80 bg-slate-900/60 flex justify-between items-center">
@@ -304,11 +282,11 @@
                                         <div id="reader" class="w-full h-full"></div>
                                     </div>
                                     
-                                    <div id="visualizer-container" class="w-full aspect-[4/3] max-w-[300px] rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden transition-colors group-hover:border-blue-500/80 group-hover:bg-blue-950/20">
+                                    <div id="visualizer-container" onclick="openManualModal()" class="cursor-pointer w-full aspect-[4/3] max-w-[300px] rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden transition-colors hover:border-blue-500/80 hover:bg-blue-950/20 group-hover:border-slate-500">
                                         <div class="laser-line hidden group-hover:block"></div>
                                         <i data-lucide="barcode" class="w-12 h-12 text-slate-600 mb-3 group-hover:text-blue-400 transition-colors blue-glow-icon"></i>
                                         <p class="text-xs font-semibold text-slate-400 group-hover:text-blue-300 transition-colors">Menunggu input alat fisik...</p>
-                                        <p class="text-[10px] text-slate-500 mt-1">Pastikan area ini fokus</p>
+                                        <p class="text-[10px] text-slate-500 mt-1">Atau klik untuk ketik manual (Testing)</p>
                                     </div>
 
                                     <button onclick="toggleCamera()" id="toggle-camera-btn" class="mt-4 w-full flex items-center justify-center px-4 py-2.5 bg-slate-800/80 border border-slate-700 hover:border-blue-500 hover:bg-blue-900/40 text-slate-200 rounded-xl text-sm font-semibold transition-all shadow-md">
@@ -318,7 +296,6 @@
                             </div>
                         </div>
 
-                        <!-- Right Panel: Data Table Live -->
                         <div class="lg:col-span-8">
                             <div class="wet-dark-card rounded-2xl border border-slate-800 shadow-xl overflow-hidden flex flex-col h-[calc(100vh-12rem)] min-h-[500px]">
                                 <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-900/60 z-10">
@@ -358,9 +335,7 @@
                     </div>
                 </div>
 
-                <!-- SECTION 2: PRESENSI GURU HARI INI -->
                 <div id="section-today" class="hidden fade-in space-y-6">
-                    <!-- Stats Summary Cards -->
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div class="wet-dark-card border border-slate-800 p-5 rounded-2xl shadow-md">
                             <div class="flex items-center justify-between">
@@ -400,7 +375,6 @@
                         </div>
                     </div>
 
-                    <!-- Main List Card -->
                     <div class="wet-dark-card rounded-2xl shadow-xl border border-slate-800 overflow-hidden flex flex-col h-[calc(100vh-18rem)] min-h-[450px]">
                         <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900/60 sticky top-0 z-10">
                             <div>
@@ -411,7 +385,6 @@
                                 <p class="text-xs text-slate-400 mt-0.5">Daftar lengkap guru terdaftar dan jam absensi mereka hari ini.</p>
                             </div>
 
-                            <!-- Search & Quick Filter -->
                             <div class="flex items-center gap-2 w-full sm:w-auto">
                                 <div class="relative flex-1 sm:w-64">
                                     <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-2.5"></i>
@@ -434,21 +407,19 @@
                                         <th class="px-6 py-3.5 font-bold text-xs uppercase tracking-wider">Nomor HP</th>
                                         <th class="px-6 py-3.5 font-bold text-xs uppercase tracking-wider text-center">Waktu Scan</th>
                                         <th class="px-6 py-3.5 font-bold text-xs uppercase tracking-wider text-center">Status Masuk</th>
+                                        <th class="px-6 py-3.5 font-bold text-xs uppercase tracking-wider text-right">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="today-presence-list" class="divide-y divide-slate-800/60">
-                                    <!-- Populated via JS -->
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- SECTION 3: REKAPAN DATA -->
                 <div id="section-report" class="hidden fade-in space-y-6">
                     <div class="wet-dark-card rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
                         
-                        <!-- Report Header Controls -->
                         <div class="p-6 border-b border-slate-800 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-slate-900/60">
                             <div>
                                 <h2 class="text-lg font-bold text-slate-100 flex items-center">
@@ -480,16 +451,14 @@
                             </div>
                         </div>
 
-                        <!-- Print Header Banner -->
                         <div id="print-header" class="hidden print:block text-center mt-8 px-6">
                             <h2 class="text-xl font-bold uppercase mb-1 tracking-wider text-black">Laporan Kehadiran & Kedisiplinan Guru</h2>
-                            <h3 class="text-lg font-bold uppercase mb-2 text-black">Sistem Absensi Eduscan</h3>
+                            <h3 class="text-lg font-bold uppercase mb-2 text-black">Sistem Absensi Guru Cerdas</h3>
                             <p class="text-sm text-black">Periode: <span id="print-period-text" class="font-semibold">-</span> | Batas Waktu Masuk: <span id="print-late-time-text" class="font-semibold">-</span></p>
                             <div class="border-b-2 border-black mt-4 mb-1"></div>
                             <div class="border-b border-black mb-6"></div>
                         </div>
 
-                        <!-- Report Table -->
                         <div class="overflow-x-auto print:overflow-visible px-0 lg:px-6 print:px-6 pb-6">
                             <table class="w-full text-left text-sm whitespace-nowrap print:whitespace-normal">
                                 <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
@@ -503,11 +472,9 @@
                                     </tr>
                                 </thead>
                                 <tbody id="report-list" class="divide-y divide-slate-800/60">
-                                    <!-- Rows added via JS -->
                                 </tbody>
                             </table>
                             
-                            <!-- Print Footer -->
                             <div id="print-footer" class="hidden print:flex flex-col items-end mt-12 pr-4 break-inside-avoid">
                                 <div class="text-center w-64">
                                     <p class="text-sm mb-20 text-black">Manokwari, <span id="print-current-date"></span><br>Mengetahui,<br>Kepala Sekolah</p>
@@ -519,7 +486,6 @@
                     </div>
                 </div>
 
-                <!-- SECTION 4: DATA GURU -->
                 <div id="section-teachers" class="hidden fade-in space-y-6">
                     <div class="wet-dark-card rounded-2xl shadow-xl border border-slate-800 overflow-hidden flex flex-col h-[calc(100vh-12rem)] min-h-[500px]">
                         
@@ -561,7 +527,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="teachers-list" class="divide-y divide-slate-800/60">
-                                    <!-- Rows added via JS -->
                                 </tbody>
                             </table>
                         </div>
@@ -572,7 +537,7 @@
         </main>
     </div>
 
-    <!-- Modal Pengaturan Waktu Masuk & Keterlambatan -->
+    <!-- Modal Pengaturan -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md fade-in">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
@@ -608,7 +573,7 @@
         </div>
     </div>
 
-    <!-- Modal Tambah/Edit Guru -->
+    <!-- Modal Guru -->
     <div id="teacher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md fade-in">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
@@ -645,7 +610,7 @@
         </div>
     </div>
 
-    <!-- Modal Detail Rekapan Cerdas -->
+    <!-- Modal Detail Rekapan -->
     <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md fade-in">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden flex flex-col max-h-[90vh]">
             <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50 shrink-0">
@@ -688,7 +653,27 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
+    <!-- Modal Input Manual (Testing) -->
+    <div id="manual-scan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md fade-in">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
+                <h3 class="text-base font-bold blue-glow-text flex items-center">
+                    <i data-lucide="keyboard" class="w-4 h-4 mr-2 text-blue-400"></i> Input Manual (Test)
+                </h3>
+                <button onclick="closeManualModal()" class="text-slate-400 hover:text-slate-200 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitManualScan(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Ketik NIP/NIK (Angka)</label>
+                    <input type="text" id="test-nip-input" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-slate-100 font-mono" placeholder="Masukkan NIP..." autocomplete="off">
+                </div>
+                <button type="submit" class="w-full px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-blue-600/30">Kirim Scan</button>
+            </form>
+        </div>
+    </div>
+
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
 
     <script type="module">
@@ -696,11 +681,9 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot, collection, addDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Firebase Configuration & Initialization
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'smp-barapen-absen';
         const envConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
         
-        // Default dummy config if env is not provided (will fail if not valid, but required for setup)
         const firebaseConfig = envConfig || {
             apiKey: "AIzaSyCYVMtykk2kdrVcRTqTd7LMRwRuJ9gp_9M",
             authDomain: "absen-guru-smp-barapen.firebaseapp.com",
@@ -708,32 +691,33 @@
             storageBucket: "absen-guru-smp-barapen.firebasestorage.app",
             messagingSenderId: "906217378654",
             appId: "1:906217378654:web:d24daf44dad8d66b74f5cf",
+            measurementId: "G-CQWC3989FP"
         };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Standard Firestore Path Collections (RULE 1 Compliance)
         const getTeachersPath = () => collection(db, 'artifacts', appId, 'public', 'data', 'teachers');
         const getAttendancePath = () => collection(db, 'artifacts', appId, 'public', 'data', 'attendance');
         const getSettingsDoc = () => doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
 
-        // Global State Variables
         window.dbGuru = {};
         window.attendanceData = [];
-        window.lateTimeThreshold = "07:15"; // Default late time
+        window.lateTimeThreshold = "07:15";
         window.isProcessingScan = false;
         window.lastScannedCode = '';
         window.lastScanTime = 0;
         
-        // Filter Memory State
         window.savedFilterStart = '';
         window.savedFilterEnd = '';
 
+        // Camera Globals
+        let html5QrCode = null;
+        let isCameraRunning = false;
+
         lucide.createIcons();
 
-        // DOM Elements mapping
         const timeEl = document.getElementById('current-time');
         const dateEl = document.getElementById('current-date');
         const tbody = document.getElementById('attendance-list');
@@ -751,7 +735,6 @@
         const headerTitle = document.getElementById('header-title');
         const headerSubtitle = document.getElementById('header-subtitle');
 
-        // Initialize Firebase Authentication & Real-time Listeners (RULE 3 Compliance)
         async function initCloudSync() {
             try {
                 if (typeof __initial_auth_token !== 'undefined') {
@@ -760,22 +743,19 @@
                     await signInAnonymously(auth);
                 }
 
-                if (!auth.currentUser) return; // Guard clause
+                if (!auth.currentUser) return;
                 
                 showToast('Terhubung ke Database Cloud!', 'success');
 
-                // 1. Settings Listener (Late Time Config)
                 onSnapshot(getSettingsDoc(), (docSnap) => {
                     if (docSnap.exists() && docSnap.data().lateTime) {
                         window.lateTimeThreshold = docSnap.data().lateTime;
                     } else {
-                        // Create default settings if not existing
                         setDoc(getSettingsDoc(), { lateTime: "07:15" });
                     }
                     updateLateTimeUI();
                 }, (err) => console.error(err));
 
-                // 2. Data Guru Listener (RULE 2 Compliance - Fetch all, filter in memory)
                 onSnapshot(getTeachersPath(), (snapshot) => {
                     const newDb = {};
                     snapshot.forEach(doc => {
@@ -791,14 +771,12 @@
                     }
                 }, (err) => console.error(err));
 
-                // 3. Attendance Log Listener (RULE 2 Compliance - Fetch all, filter/sort in memory)
                 onSnapshot(getAttendancePath(), (snapshot) => {
                     const logs = [];
                     snapshot.forEach(doc => {
                         logs.push({ id: doc.id, ...doc.data() });
                     });
                     
-                    // Sort descending by timestamp in memory
                     logs.sort((a, b) => b.timestamp - a.timestamp);
                     window.attendanceData = logs;
                     
@@ -947,11 +925,7 @@
             if (!rawCode) return;
 
             const nowTime = Date.now();
-            
-            // Duplicate scan cooldown (3 seconds)
-            if (rawCode === window.lastScannedCode && (nowTime - window.lastScanTime) < 3000) {
-                return;
-            }
+            if (rawCode === window.lastScannedCode && (nowTime - window.lastScanTime) < 3000) return;
 
             if (window.isProcessingScan) return;
             window.isProcessingScan = true;
@@ -959,10 +933,9 @@
             window.lastScannedCode = rawCode;
             window.lastScanTime = nowTime;
 
-            // Numeric check (NIP/NIK only)
             if (!/^\d+$/.test(rawCode)) {
                 window.showToast(`Ditolak: Mengandung huruf/karakter.`, 'error');
-                window.updateStatusCard('error', `Data terbaca "${rawCode.substring(0, 15)}...". Hanya menerima nomor NIP/NIK angka.`);
+                window.updateStatusCard('error', `Data terbaca "${rawCode.substring(0, 15)}...". Hanya menerima NIP/NIK angka.`);
                 window.playBeepError();
                 setTimeout(() => window.isProcessingScan = false, 1500);
                 return;
@@ -978,7 +951,6 @@
 
             const todayStr = new Date().toLocaleDateString('en-CA');
 
-            // Daily duplicate check (Memory array lookup)
             if (window.attendanceData.some(log => log.nip === rawCode && log.date === todayStr)) {
                 window.showToast(`NIP ${rawCode} sudah absen hari ini.`, 'error');
                 window.updateStatusCard('error', 'Guru dengan NIP ini sudah tercatat absen hari ini. Penambahan diabaikan.');
@@ -990,7 +962,6 @@
             const nowObj = new Date();
             const timeStr = nowObj.toLocaleTimeString('id-ID', { hour12: false });
             
-            // Calculate status: Tepat Waktu vs Terlambat
             const [lateHour, lateMinute] = window.lateTimeThreshold.split(':').map(Number);
             const currentHour = nowObj.getHours();
             const currentMin = nowObj.getMinutes();
@@ -1013,7 +984,6 @@
             };
 
             try {
-                // Save to Firestore
                 await addDoc(getAttendancePath(), logEntry);
                 
                 if (isLate) {
@@ -1033,6 +1003,116 @@
             }
 
             setTimeout(() => window.isProcessingScan = false, 2000);
+        }
+
+        window.toggleCamera = async function() {
+            if (!html5QrCode) {
+                html5QrCode = new Html5Qrcode("reader");
+            }
+
+            const btn = document.getElementById('toggle-camera-btn');
+            
+            if (isCameraRunning) {
+                try {
+                    await html5QrCode.stop();
+                    html5QrCode.clear();
+                    isCameraRunning = false;
+                    readerContainer.classList.add('hidden');
+                    visualizerContainer.classList.remove('hidden');
+                    btn.innerHTML = '<i data-lucide="camera" class="w-4 h-4 mr-2 text-blue-400"></i><span>Buka Kamera Web/HP</span>';
+                    lucide.createIcons();
+                } catch (err) {
+                    console.error("Failed to stop camera", err);
+                }
+            } else {
+                try {
+                    readerContainer.classList.remove('hidden');
+                    visualizerContainer.classList.add('hidden');
+                    btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 mr-2 text-blue-400 animate-spin"></i><span>Memulai Kamera...</span>';
+                    lucide.createIcons();
+
+                    await html5QrCode.start(
+                        { facingMode: "environment" },
+                        { fps: 10, qrbox: { width: 250, height: 250 } },
+                        (decodedText) => {
+                            window.processCode(decodedText);
+                        },
+                        (errorMessage) => { /* Ignore read errors */ }
+                    );
+                    isCameraRunning = true;
+                    btn.innerHTML = '<i data-lucide="camera-off" class="w-4 h-4 mr-2 text-rose-400"></i><span>Tutup Kamera</span>';
+                    lucide.createIcons();
+                } catch (err) {
+                    console.error("Failed to start camera", err);
+                    window.showToast("Gagal mengakses kamera. Periksa izin browser.", "error");
+                    readerContainer.classList.add('hidden');
+                    visualizerContainer.classList.remove('hidden');
+                    btn.innerHTML = '<i data-lucide="camera" class="w-4 h-4 mr-2 text-blue-400"></i><span>Buka Kamera Web/HP</span>';
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        // Logic for Physical Barcode Scanner Hardware
+        const manualInput = document.getElementById('manual-input');
+        
+        // Auto focus hardware scanner input when user is not typing elsewhere
+        document.addEventListener('click', () => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            const isFocusable = ['input', 'textarea', 'select', 'button'].includes(activeTag);
+            
+            if (!isFocusable) {
+                const scanSection = document.getElementById('section-scan');
+                if (scanSection && !scanSection.classList.contains('hidden')) {
+                    manualInput.focus();
+                }
+            }
+        });
+
+        manualInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const code = this.value.trim();
+                this.value = ''; // Clean buffer immediately
+                if (code) window.processCode(code);
+            }
+        });
+
+        window.openManualModal = function() {
+            document.getElementById('manual-scan-modal').classList.remove('hidden');
+            document.getElementById('manual-scan-modal').classList.add('flex');
+            setTimeout(() => document.getElementById('test-nip-input').focus(), 100);
+        }
+
+        window.closeManualModal = function() {
+            document.getElementById('manual-scan-modal').classList.add('hidden');
+            document.getElementById('manual-scan-modal').classList.remove('flex');
+            document.getElementById('test-nip-input').value = '';
+            manualInput.focus(); // Return focus to physical scanner
+        }
+
+        window.submitManualScan = function(e) {
+            e.preventDefault();
+            const code = document.getElementById('test-nip-input').value;
+            if(code) {
+                window.processCode(code);
+                window.closeManualModal();
+            }
+        }
+
+        window.deleteAttendanceLog = async function(logId) {
+            if (!auth.currentUser) {
+                window.showToast('Koneksi belum siap.', 'error');
+                return;
+            }
+            if (confirm('Apakah Anda yakin ingin menghapus / membatalkan data absen guru ini untuk hari ini?')) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'attendance', logId));
+                    window.showToast('Data absen berhasil dihapus.', 'success');
+                } catch(err) {
+                    console.error(err);
+                    window.showToast('Gagal menghapus data absen.', 'error');
+                }
+            }
         }
 
         window.renderTable = function() {
@@ -1088,7 +1168,7 @@
             list.innerHTML = '';
 
             if (allNips.length === 0) {
-                list.innerHTML = `<tr><td colspan="4" class="px-6 py-12 text-center text-slate-500">Belum ada data guru terdaftar di database.</td></tr>`;
+                list.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-500">Belum ada data guru terdaftar di database.</td></tr>`;
                 return;
             }
 
@@ -1118,6 +1198,10 @@
                 } else {
                     badgeHtml = `<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700"><i data-lucide="minus" class="w-3 h-3 mr-1"></i> Belum Scan</span>`;
                 }
+                
+                const deleteActionHtml = log ? 
+                    `<button onclick="window.deleteAttendanceLog('${log.id}')" class="p-2 text-rose-400 hover:bg-rose-900/40 rounded-lg transition-colors flex items-center justify-center ml-auto" title="Hapus Data Absen"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : 
+                    `<span class="text-slate-600 block text-center mr-3">-</span>`;
 
                 const tr = document.createElement('tr');
                 tr.className = "border-b border-slate-800/60 hover:bg-slate-800/40 transition-colors bg-transparent";
@@ -1131,6 +1215,7 @@
                     <td class="px-6 py-3.5 text-sm text-slate-300">${guru.hp || '-'}</td>
                     <td class="px-6 py-3.5 text-center font-mono text-sm text-slate-300">${scanTimeText}</td>
                     <td class="px-6 py-3.5 text-center">${badgeHtml}</td>
+                    <td class="px-6 py-3.5 text-right">${deleteActionHtml}</td>
                 `;
                 list.appendChild(tr);
             });
@@ -1288,7 +1373,7 @@
                 const wb = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(wb, ws, "Data_Guru");
                 ws['!cols'] = [ {wch:5}, {wch:25}, {wch:30}, {wch:40}, {wch:15} ];
-                XLSX.writeFile(wb, "Template_Upload_Guru_Eduscan.xlsx");
+                XLSX.writeFile(wb, "Template_Upload_Absensi_Guru_Cerdas.xlsx");
                 window.showToast('Template Excel diunduh.', 'success');
             } catch (error) {
                 window.showToast('Gagal mengunduh template.', 'error');
@@ -1358,7 +1443,6 @@
         function formatDateID(dateStr) {
             return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
         }
-        
         function getWorkingDaysArray(startStr, endStr) {
             let dates = [];
             let curr = new Date(startStr);
@@ -1408,7 +1492,7 @@
 
             filteredLogs.forEach(d => {
                 if(!recap[d.nip]) recap[d.nip] = { nama: d.nama, hadirMap: {}, alpaDates: [] };
-                recap[d.nip].hadirMap[d.date] = d.status; // 'Hadir' or 'Terlambat'
+                recap[d.nip].hadirMap[d.date] = d.status;
             });
 
             Object.keys(recap).forEach(nip => {
@@ -1442,28 +1526,28 @@
                 let perfColor = percentage < 60 ? 'text-red-600' : (percentage < 85 ? 'text-amber-600' : 'text-green-600');
                 
                 const tr = document.createElement('tr');
-                tr.className = "border-b border-black md:border-slate-100 hover:bg-slate-50 bg-white print:border-black print:border";
+                tr.className = "border-b border-black md:border-slate-800/60 hover:bg-slate-800/40 bg-transparent print:border-black print:border";
                 tr.innerHTML = `
                     <td class="px-6 py-4 border-black print:border">
                         <div class="flex flex-col">
-                            <span class="text-sm text-black md:text-slate-800 font-bold print:font-normal print:text-black">${data.nama}</span>
-                            <span class="font-mono text-[11px] text-black md:text-slate-500 mt-0.5 print:text-black">${nip}</span>
+                            <span class="text-sm text-slate-100 font-bold print:font-normal print:text-black">${data.nama}</span>
+                            <span class="font-mono text-[11px] text-slate-400 mt-0.5 print:text-black">${nip}</span>
                         </div>
                     </td>
                     <td class="px-6 py-4 text-center border-black print:border">
-                        <span class="font-bold text-sm text-green-700 print:text-black">${countTepat}</span>
+                        <span class="font-bold text-sm text-emerald-400 print:text-black">${countTepat}</span>
                     </td>
                     <td class="px-6 py-4 text-center border-black print:border">
-                        <span class="font-bold text-sm ${countTerlambat > 0 ? 'text-amber-600' : 'text-slate-400'} print:text-black">${countTerlambat}</span>
+                        <span class="font-bold text-sm ${countTerlambat > 0 ? 'text-amber-400' : 'text-slate-500'} print:text-black">${countTerlambat}</span>
                     </td>
                     <td class="px-6 py-4 text-center border-black print:border">
-                        <span class="font-bold text-sm ${totalAlpa > 0 ? 'text-red-600' : 'text-slate-400'} print:text-black">${totalAlpa}</span>
+                        <span class="font-bold text-sm ${totalAlpa > 0 ? 'text-rose-400' : 'text-slate-500'} print:text-black">${totalAlpa}</span>
                     </td>
                     <td class="px-6 py-4 border-black print:border text-center">
-                        <span class="text-black font-bold text-sm md:${perfColor}">${percentage}%</span>
+                        <span class="font-bold text-sm ${perfColor}">${percentage}%</span>
                     </td>
                     <td class="px-6 py-4 text-center print:hidden border-black print:border">
-                         <button onclick="window.openDetailModal('${nip}')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors flex items-center justify-center mx-auto" title="Lihat Detail">
+                         <button onclick="window.openDetailModal('${nip}')" class="p-2 text-blue-400 hover:bg-blue-900/40 rounded-lg transition-colors flex items-center justify-center mx-auto" title="Lihat Detail">
                             <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </td>
@@ -1493,15 +1577,15 @@
             alpaListEl.innerHTML = '';
 
             if (data.alpaDates.length === 0) {
-                alpaListEl.innerHTML = `<div class="p-4 rounded-lg bg-green-50 border border-green-100 flex items-center text-green-700 text-sm"><i data-lucide="check-circle-2" class="w-5 h-5 mr-2"></i> Tidak ada riwayat alpa.</div>`;
+                alpaListEl.innerHTML = `<div class="p-4 rounded-lg bg-emerald-950/40 border border-emerald-500/30 flex items-center text-emerald-400 text-sm"><i data-lucide="check-circle-2" class="w-5 h-5 mr-2"></i> Tidak ada riwayat alpa.</div>`;
             } else {
                 const sortedAlpa = [...data.alpaDates].sort((a, b) => new Date(b) - new Date(a));
                 sortedAlpa.forEach(dateStr => {
                     const li = document.createElement('li');
-                    li.className = "flex items-center justify-between p-3 rounded-lg border border-slate-100 bg-white hover:bg-slate-50 transition-colors";
+                    li.className = "flex items-center justify-between p-3 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800 transition-colors";
                     li.innerHTML = `
-                        <div class="flex items-center"><div class="w-2 h-2 rounded-full bg-red-500 mr-3"></div><span class="text-sm font-semibold text-slate-700">${formatDateID(dateStr)}</span></div>
-                        <span class="text-xs px-2 py-1 bg-red-50 text-red-600 rounded font-medium border border-red-100">Alpa</span>
+                        <div class="flex items-center"><div class="w-2 h-2 rounded-full bg-rose-500 mr-3"></div><span class="text-sm font-semibold text-slate-200">${formatDateID(dateStr)}</span></div>
+                        <span class="text-xs px-2 py-1 bg-rose-950/60 text-rose-400 rounded-md font-medium border border-rose-500/30">Alpa</span>
                     `;
                     alpaListEl.appendChild(li);
                 });
@@ -1532,7 +1616,7 @@
             const mobBtnReport = document.getElementById('mob-tab-report');
             const mobBtnTeachers = document.getElementById('mob-tab-teachers');
 
-            const activeDesktop = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10";
+            const activeDesktop = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10 hover:bg-blue-600/30";
             const inactiveDesktop = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent";
             
             if(btnScan) btnScan.className = inactiveDesktop;
@@ -1560,7 +1644,7 @@
                 if(btnScan) btnScan.className = activeDesktop;
                 if(mobBtnScan) mobBtnScan.className = activeMobile;
                 
-                // Focus scanner input when tab is opened
+                // Force focus back to scanner when opening the tab
                 setTimeout(() => document.getElementById('manual-input').focus(), 100);
             } else if (tab === 'today') {
                 secToday.classList.remove('hidden');
@@ -1576,7 +1660,6 @@
                 if(btnReport) btnReport.className = activeDesktop;
                 if(mobBtnReport) mobBtnReport.className = activeMobile;
                 
-                // Setup default dates for report if not set
                 if(!window.savedFilterStart || !window.savedFilterEnd) {
                     const today = new Date();
                     document.getElementById('filter-start').value = new Date(today.getFullYear(), today.getMonth(), 1).toLocaleDateString('en-CA');
@@ -1588,83 +1671,18 @@
                 window.generateReport();
             } else if (tab === 'teachers') {
                 secTeachers.classList.remove('hidden');
-                headerTitle.textContent = "Kelola Data Guru";
-                headerSubtitle.textContent = "Daftar NIP/NIK dan Nama Guru yang terdaftar";
+                headerTitle.textContent = "Data Guru";
+                headerSubtitle.textContent = "Kelola database guru dan informasi kontak";
                 if(btnTeachers) btnTeachers.className = activeDesktop;
                 if(mobBtnTeachers) mobBtnTeachers.className = activeMobile;
                 window.renderTeachers();
             }
         }
 
-        // Camera Toggle Logic using HTML5-QRCode
-        window.html5QrcodeScanner = null;
-        window.toggleCamera = function() {
-            if (window.html5QrcodeScanner) {
-                // Stop camera
-                window.html5QrcodeScanner.stop().then((ignore) => {
-                    window.html5QrcodeScanner = null;
-                    readerContainer.classList.add('hidden');
-                    visualizerContainer.classList.remove('hidden');
-                    toggleCameraBtn.innerHTML = '<i data-lucide="camera" class="w-4 h-4 mr-2 text-blue-400 blue-glow-icon"></i><span>Buka Kamera Web/HP</span>';
-                    lucide.createIcons();
-                }).catch((err) => {
-                    console.error("Failed to stop scanner", err);
-                });
-            } else {
-                // Start camera
-                readerContainer.classList.remove('hidden');
-                visualizerContainer.classList.add('hidden');
-                toggleCameraBtn.innerHTML = '<i data-lucide="camera-off" class="w-4 h-4 mr-2 text-rose-400"></i><span class="text-rose-400">Tutup Kamera</span>';
-                lucide.createIcons();
-                
-                window.html5QrcodeScanner = new Html5Qrcode("reader");
-                const config = { fps: 10, qrbox: { width: 250, height: 250 } };
-                
-                window.html5QrcodeScanner.start(
-                    { facingMode: "environment" }, 
-                    config,
-                    (decodedText, decodedResult) => {
-                        window.processCode(decodedText);
-                    },
-                    (errorMessage) => {
-                        // ignore background parse errors
-                    }
-                ).catch((err) => {
-                    console.error(err);
-                    window.showToast('Gagal mengakses kamera.', 'error');
-                    window.toggleCamera(); // Reset UI state on error
-                });
-            }
-        }
-
-        // Manual Input / Physical Barcode Scanner Logic
-        const manualInput = document.getElementById('manual-input');
-        
-        // Keep focus on hidden input for physical scanners
-        document.addEventListener('click', (e) => {
-            if (document.getElementById('section-scan').classList.contains('hidden')) return;
-            
-            // Don't steal focus if clicking on buttons or inputs
-            const noFocusTags = ['BUTTON', 'INPUT', 'A', 'SELECT', 'TEXTAREA'];
-            if (!noFocusTags.includes(e.target.tagName)) {
-                manualInput.focus();
-            }
-        });
-
-        manualInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                const code = manualInput.value;
-                manualInput.value = ''; // clear immediately
-                if(code.trim() !== '') {
-                    window.processCode(code);
-                }
-            }
-        });
-        
-        // Initial setup focus
-        manualInput.focus();
-
+        // Initialize App View
+        window.onload = function() {
+            window.switchTab('scan');
+        };
     </script>
 </body>
 </html>
