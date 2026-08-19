@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Absensi Guru | Smart Scan & WhatsApp Integration</title>
+    <title>Sistem Absensi Guru | Smart Scan & Laporan Profesional</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -113,31 +113,50 @@
         }
 
         @media print {
-            aside, header, #toast-container, #print-controls, #teacher-modal, #settings-modal, #detail-modal, #manual-scan-modal, #confirm-modal, .print\:hidden {
-                display: none !important;
-            }
-            body, html, .flex-1, .h-screen, main, .overflow-y-auto, .overflow-x-auto, .overflow-hidden, .min-h-[500px], .h-[calc(100vh-12rem)] {
-                height: auto !important;
-                min-height: auto !important;
-                overflow: visible !important;
-                display: block !important;
-                background-color: white !important;
+            /* Sembunyikan elemen UI Aplikasi saat di-print */
+            body > :not(#print-template) { display: none !important; }
+            
+            body, html {
+                background: white !important;
                 color: black !important;
+                height: auto !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                font-family: 'Times New Roman', Times, serif !important;
             }
-            body, main { padding: 0 !important; margin: 0 !important; }
-            .bg-white, .wet-dark-card { box-shadow: none !important; border: none !important; background-color: white !important; }
-            .max-w-6xl { max-width: 100% !important; margin: 0 !important; }
-            table { width: 100% !important; border-collapse: collapse !important; border: 1px solid #000 !important; margin-bottom: 20px !important; }
-            th, td { border: 1px solid #000 !important; padding: 8px 10px !important; color: #000 !important; font-size: 10pt !important; }
-            th { background-color: #f1f5f9 !important; font-weight: bold !important; text-align: center !important; text-transform: uppercase !important; }
-            h2, h3, p, span { color: #000 !important; text-shadow: none !important; }
-            #section-report { display: block !important; }
-            #section-scan, #section-today, #section-teachers { display: none !important; }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
+            
+            #print-template {
+                display: block !important;
+                padding: 10mm 15mm !important;
             }
-            @page { margin: 20mm; size: A4 portrait; }
+            
+            #print-template table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 25px;
+                font-size: 11pt;
+            }
+            #print-template th, #print-template td {
+                border: 1px solid #000 !important;
+                padding: 8px 10px;
+                color: #000 !important;
+            }
+            #print-template th {
+                background-color: #f1f5f9 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                text-align: center;
+                font-weight: bold;
+                text-transform: uppercase;
+                font-size: 10pt;
+            }
+            h1, h2, h3, h4, p, span {
+                color: #000 !important;
+                text-shadow: none !important;
+            }
+            @page { size: A4 portrait; margin: 15mm; }
         }
     </style>
 </head>
@@ -152,8 +171,8 @@
                 <img src="https://i.ibb.co.com/DP2CwH0J/logo-sekolah-png.png" alt="Logo Sekolah" class="relative w-44 h-44 md:w-52 md:h-52 object-contain mb-6 drop-shadow-[0_0_25px_rgba(59,130,246,0.6)]" onerror="this.src='https://placehold.co/200x200/2563eb/ffffff?text=Logo+Sekolah'">
             </div>
             
-            <h1 class="text-3xl md:text-5xl font-bold blue-glow-text mb-4 leading-tight">Sistem Absensi Guru<br>Cerdas & Real-time</h1>
-            <p class="text-slate-400 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed">Selamat datang! Kelola kehadiran guru, rekap otomatis, dan notifikasi WA ke Kepala Sekolah secara cepat & responsif.</p>
+            <h1 class="text-3xl md:text-5xl font-bold blue-glow-text mb-4 leading-tight">Sistem Absensi Guru<br>Cerdas & Profesional</h1>
+            <p class="text-slate-400 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed">Cegah double WA, kelola presensi real-time, dan hasilkan laporan rekapitulasi lengkap dengan hari & tanggal.</p>
             
             <button onclick="dismissWelcomeScreen()" class="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all transform hover:scale-105 active:scale-95 flex items-center group cursor-pointer">
                 Buka Aplikasi Absensi <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
@@ -217,7 +236,7 @@
             </div>
             <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-2.5 flex items-center space-x-2">
                 <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                <span class="text-[11px] font-semibold text-emerald-300">Dual WA Keys Active</span>
+                <span class="text-[11px] font-semibold text-emerald-300">Sistem Anti-Spam Aktif</span>
             </div>
         </div>
     </aside>
@@ -282,13 +301,12 @@
                                     </div>
                                     <div class="flex-1 min-w-0">
                                         <h3 id="status-title" class="text-base font-bold text-slate-100 mb-1">Siap Menerima Scan</h3>
-                                        <p id="status-desc" class="text-sm text-slate-400 leading-relaxed">Gunakan scanner barcode fisik (otomatis terdeteksi) atau buka kamera HP/Webcam.</p>
+                                        <p id="status-desc" class="text-sm text-slate-400 leading-relaxed">Gunakan scanner barcode fisik atau buka kamera HP/Webcam.</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="wet-dark-card rounded-2xl border border-slate-800 shadow-xl overflow-hidden group relative">
-                                <!-- Input tersembunyi untuk menangkap input scanner barcode fisik -->
                                 <input type="text" id="manual-input" class="absolute opacity-0 w-0 h-0 pointer-events-none" autocomplete="off" autofocus onkeydown="handlePhysicalScan(event)">
                                 
                                 <div class="p-4 border-b border-slate-800/80 bg-slate-900/60 flex justify-between items-center">
@@ -450,10 +468,10 @@
                                 <input type="date" id="filter-end" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <button onclick="generateReport()" class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors text-sm font-semibold cursor-pointer">Filter</button>
                                 <button onclick="exportToExcel()" class="px-3 py-1.5 bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-600/40 rounded-lg transition-colors text-sm font-semibold flex items-center cursor-pointer">
-                                    <i data-lucide="file-spreadsheet" class="w-4 h-4 mr-1.5"></i> Excel
+                                    <i data-lucide="file-spreadsheet" class="w-4 h-4 mr-1.5"></i> Excel Detail
                                 </button>
-                                <button onclick="window.print()" class="px-3 py-1.5 bg-blue-600 border border-blue-500/30 text-white hover:bg-blue-500 rounded-lg transition-colors text-sm font-semibold flex items-center cursor-pointer">
-                                    <i data-lucide="printer" class="w-4 h-4 mr-1.5"></i> Cetak
+                                <button onclick="preparePrint()" class="px-3 py-1.5 bg-blue-600 border border-blue-500/30 text-white hover:bg-blue-500 rounded-lg transition-colors text-sm font-semibold flex items-center shadow-lg shadow-blue-500/20 cursor-pointer">
+                                    <i data-lucide="printer" class="w-4 h-4 mr-1.5"></i> Cetak Laporan
                                 </button>
                             </div>
                         </div>
@@ -464,8 +482,7 @@
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Guru</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Tepat Waktu</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Terlambat</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Alpa/Absen</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Tingkat Kehadiran</th>
+                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center">Total Kehadiran</th>
                                     </tr>
                                 </thead>
                                 <tbody id="report-list" class="divide-y divide-slate-800/60">
@@ -483,7 +500,7 @@
                                     <i data-lucide="users" class="w-5 h-5 mr-2 text-blue-400 blue-glow-icon"></i>
                                     <span class="blue-glow-text">Manajemen Data Guru</span>
                                 </h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Kelola daftar guru yang terdaftar di sistem.</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Kelola daftar guru yang terdaftar di sistem. Pastikan No. HP terisi agar notifikasi WA terkirim.</p>
                             </div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <button onclick="downloadTemplate()" class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-blue-400 hover:bg-slate-700 transition-colors text-sm font-semibold flex items-center cursor-pointer">
@@ -504,7 +521,7 @@
                                     <tr>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">NIP / NIK</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Nama Lengkap</th>
-                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">No. HP</th>
+                                        <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">No. HP (WhatsApp)</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider">Alamat</th>
                                         <th class="px-6 py-4 font-bold text-xs uppercase tracking-wider text-right">Aksi</th>
                                     </tr>
@@ -522,7 +539,7 @@
 
     <!-- Modal Pengaturan -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md fade-in">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-y-auto max-h-[90vh]">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-y-auto max-h-[90vh]">
             <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50 sticky top-0 z-10">
                 <div class="flex items-center space-x-2">
                     <div class="w-8 h-8 rounded-lg bg-blue-900/50 text-blue-400 flex items-center justify-center border border-blue-500/30">
@@ -540,50 +557,37 @@
                     <input type="time" id="input-late-time" required class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all font-mono text-base text-slate-100">
                     <p class="text-xs text-slate-400 mt-2">Scan <strong class="text-slate-200">setelah jam ini</strong> = <strong class="text-amber-400">Terlambat</strong>.</p>
                 </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-300 mb-1">Nomor WA Kepala Sekolah (Notifikasi)</label>
-                    <div class="flex">
+                
+                <div class="border-t border-slate-800 pt-4">
+                    <label class="block text-sm font-semibold text-slate-300 mb-1">Nomor WA Kepala Sekolah (Laporan Harian)</label>
+                    <div class="flex mb-2">
                         <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-slate-700 bg-slate-800 text-slate-400 text-sm font-mono">+62</span>
                         <input type="text" id="input-kepsek-phone" placeholder="81234567890" pattern="[0-9]+" class="flex-1 px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-r-xl focus:ring-2 focus:ring-blue-500 outline-none font-mono text-sm text-slate-100">
                     </div>
-                    <p class="text-xs text-emerald-400 mt-2 flex items-start">
-                        <i data-lucide="check-circle" class="w-4 h-4 mr-1 shrink-0 mt-0.5"></i>
-                        <span>Notifikasi WA akan dikirim otomatis ke nomor ini.</span>
-                    </p>
+                    
+                    <label class="block text-sm font-semibold text-slate-400 mb-1 mt-3">Template Pesan WA (Untuk Kepala Sekolah)</label>
+                    <textarea id="input-wa-template" rows="4" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-xs text-slate-100 font-mono resize-y" placeholder="Masukkan template pesan..."></textarea>
                 </div>
-                
-                <!-- NEW WA TEMPLATE EDITOR -->
-                <div>
-                    <label class="block text-sm font-semibold text-slate-300 mb-1">Template Pesan WhatsApp</label>
-                    <textarea id="input-wa-template" rows="5" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-slate-100 font-mono resize-y" placeholder="Masukkan template pesan..."></textarea>
-                    <div class="mt-2 text-[11px] text-slate-400 leading-relaxed">
-                        Variabel dinamis: 
-                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded">{nama}</code>, 
-                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded">{nip}</code>, 
-                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded">{waktu}</code>, 
-                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded">{tanggal}</code>, 
+
+                <div class="border-t border-slate-800 pt-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-sm font-semibold text-blue-300">Template Pesan WA (Untuk Guru Pribadi)</label>
+                    </div>
+                    <textarea id="input-wa-template-guru" rows="4" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-xs text-slate-100 font-mono resize-y" placeholder="Masukkan template pesan untuk guru..."></textarea>
+                    
+                    <div class="mt-2 text-[11px] text-slate-400 leading-relaxed bg-slate-900/50 p-2 rounded-lg border border-slate-800">
+                        <span class="font-semibold block mb-1">Variabel yang bisa digunakan:</span> 
+                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded mr-1">{nama}</code> 
+                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded mr-1">{nip}</code> 
+                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded mr-1">{waktu}</code> 
+                        <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded mr-1">{tanggal}</code> 
                         <code class="text-blue-400 bg-blue-900/30 px-1 py-0.5 rounded">{status}</code>
                     </div>
                 </div>
 
-                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Kunci WhatsApp Terpasang (Dual Token):</span>
-                    <div class="flex items-center justify-between text-xs font-mono bg-slate-900 p-2 rounded-lg border border-slate-800 text-slate-300">
-                        <span>Key 1 (Utama):</span>
-                        <span class="text-emerald-400 font-bold">Rr1nFbBMorKbu...</span>
-                    </div>
-                    <div class="flex items-center justify-between text-xs font-mono bg-slate-900 p-2 rounded-lg border border-slate-800 text-slate-300">
-                        <span>Key 2 (Cadangan):</span>
-                        <span class="text-blue-400 font-bold">tfFyK7WpUT3T...</span>
-                    </div>
-                    <button type="button" onclick="testWhatsAppNotification()" class="w-full mt-2 py-2 px-3 bg-blue-900/40 border border-blue-500/40 hover:bg-blue-900/70 text-blue-300 text-xs font-bold rounded-lg transition-colors flex items-center justify-center">
-                        <i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i> Tes Kirim Pesan WA
-                    </button>
-                </div>
-
-                <div class="pt-2 flex space-x-3">
+                <div class="pt-4 flex space-x-3">
                     <button type="button" onclick="closeSettingsModal()" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-700 transition-colors text-sm">Batal</button>
-                    <button type="submit" class="flex-1 px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-colors text-sm">Simpan</button>
+                    <button type="submit" class="flex-1 px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-colors text-sm">Simpan Pengaturan</button>
                 </div>
             </form>
         </div>
@@ -608,15 +612,14 @@
                     <label class="block text-sm font-medium text-slate-300 mb-1">Nama Lengkap & Gelar</label>
                     <input type="text" id="input-nama" required class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm text-slate-100" placeholder="Contoh: Budi Santoso, S.Pd.">
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-300 mb-1">Nomor HP</label>
-                        <input type="text" id="input-hp" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 text-sm text-slate-100" placeholder="0812...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-300 mb-1">Alamat</label>
-                        <input type="text" id="input-alamat" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 text-sm text-slate-100" placeholder="Kota/Jalan...">
-                    </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Nomor HP (WhatsApp)</label>
+                    <input type="text" id="input-hp" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 text-sm text-slate-100" placeholder="Contoh: 081234567890 (Wajib untuk notif)">
+                    <p class="text-[10px] text-blue-400 mt-1">Sistem akan mengirimkan struk absen otomatis ke nomor ini.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Alamat</label>
+                    <input type="text" id="input-alamat" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 text-sm text-slate-100" placeholder="Kota/Jalan...">
                 </div>
                 <div class="pt-4 flex space-x-3">
                     <button type="button" onclick="closeTeacherModal()" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-700 text-sm">Batal</button>
@@ -658,8 +661,38 @@
         </div>
     </div>
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-4 right-4 z-[200] flex flex-col gap-2"></div>
+    <div id="toast-container" class="fixed top-4 right-4 z-[200] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Template Cetak Dokumen Rekap Profesional -->
+    <div id="print-template" class="hidden">
+        <div style="text-align: center; border-bottom: 3px double #000; padding-bottom: 15px; margin-bottom: 25px;">
+            <h1 style="font-size: 18pt; font-weight: bold; margin: 0 0 5px 0; text-transform: uppercase;">YAYASAN PENDIDIKAN NUSANTARA</h1>
+            <h2 style="font-size: 14pt; font-weight: bold; margin: 0 0 8px 0;">SMA NEGERI / SWASTA CONTOH</h2>
+            <p style="font-size: 10pt; margin: 0;">Jl. Pendidikan No. 123, Kota Pelajar, Provinsi Ilmu, 12345</p>
+            <p style="font-size: 10pt; margin: 0;">Email: info@sekolah.sch.id | Telp: (021) 1234567</p>
+        </div>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h3 style="font-size: 14pt; text-decoration: underline; margin-bottom: 5px; font-weight: bold;">LAPORAN REKAPITULASI ABSENSI GURU</h3>
+            <p id="print-date-subtitle" style="font-size: 11pt; color: #333;">Periode: ...</p>
+        </div>
+
+        <div style="margin-bottom: 15px; font-size: 10pt; color: #333; display: flex; justify-content: space-between;">
+            <p><strong>Dicetak pada:</strong> <span id="print-timestamp"></span></p>
+            <p><strong>Oleh Sistem:</strong> Smart Absen</p>
+        </div>
+
+        <div id="print-table-container"></div>
+        
+        <div style="margin-top: 50px; display: flex; justify-content: flex-end;">
+            <div style="text-align: center; width: 280px;">
+                <p id="print-signature-date" style="margin-bottom: 5px;">Jakarta, ........................</p>
+                <p style="margin-bottom: 70px;">Mengetahui,<br><b>Kepala Sekolah</b></p>
+                <p style="font-weight: bold; text-decoration: underline; font-size: 11pt;">Nama Kepala Sekolah, S.Pd., M.Si.</p>
+                <p style="font-size: 10pt;">NIP. 19700101 200001 1 001</p>
+            </div>
+        </div>
+    </div>
 
     <script>
         // Init Lucide Icons
@@ -674,20 +707,20 @@
         
         let attendance = JSON.parse(localStorage.getItem('absensi_records')) || [];
         
-        const defaultWaTemplate = `*PRESENSI GURU MA/SMA*\n=========================\nNama: *{nama}*\nNIP/NIK: {nip}\nWaktu: {waktu} WIB ({tanggal})\nStatus: *{status}*\n=========================\n_Laporan Otomatis Sistem Absensi Guru_`;
+        const defaultWaTemplateKepsek = `*PRESENSI GURU*\n=========================\nNama: *{nama}*\nNIP/NIK: {nip}\nWaktu: {waktu} WIB ({tanggal})\nStatus: *{status}*\n=========================\n_Laporan Otomatis Sistem Absensi_`;
+        
+        const defaultWaTemplateGuru = `Halo Bapak/Ibu *{nama}*,\n\nTerima kasih, presensi Anda telah tercatat ke dalam sistem kami:\n\nNIP/NIK: {nip}\nWaktu: {waktu} WIB\nTanggal: {tanggal}\nStatus: *{status}*\n\nSelamat bertugas!`;
 
         let settings = JSON.parse(localStorage.getItem('absensi_settings')) || {
             lateTime: '07:15',
             kepsekPhone: '81234567890',
-            waTemplate: defaultWaTemplate
+            waTemplate: defaultWaTemplateKepsek,
+            waTemplateGuru: defaultWaTemplateGuru
         };
 
-        // Fallback untuk user lama yang belum punya waTemplate di localstorage
-        if (!settings.waTemplate) {
-            settings.waTemplate = defaultWaTemplate;
-        }
+        if (!settings.waTemplate) settings.waTemplate = defaultWaTemplateKepsek;
+        if (!settings.waTemplateGuru) settings.waTemplateGuru = defaultWaTemplateGuru;
 
-        // --- DUAL WHATSAPP KEYS (FONNTE API) ---
         const WA_TOKENS = ['Rr1nFbBMorKbu2FfrPYg', 'tfFyK7WpUT3TPp8Ed8iy'];
 
         let html5QrCode = null;
@@ -695,12 +728,31 @@
         let deleteTarget = { type: null, id: null };
         let lastScanTime = 0;
 
-        /**
-         * Mengirimkan notifikasi WhatsApp menggunakan strategi Dual Key Failover secara asinkron.
-         */
-        async function sendWhatsAppNotification(targetPhone, message) {
+        // --- UTILITY FORMATTING HARI/TANGGAL ---
+        function getTodayDateString() {
+            const now = new Date();
+            // Mencegah masalah timezone shift yang biasa terjadi di .toISOString()
+            return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        }
+
+        function formatFullDate(dateString) {
+            if(!dateString) return '-';
+            try {
+                const [year, month, day] = dateString.split('-');
+                if(!year || !month || !day) return dateString;
+                // Buat tanggal di jam 12 siang untuk mencegah perubahan tanggal akibat GMT offset
+                const dateObj = new Date(year, month - 1, day, 12, 0, 0); 
+                const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+                return dateObj.toLocaleDateString('id-ID', options);
+            } catch(e) {
+                return dateString;
+            }
+        }
+
+        // --- WHATSAPP API LOGIC ---
+        async function sendWhatsAppNotification(targetPhone, message, recipientLabel = 'Tujuan') {
             if (!targetPhone || targetPhone.trim() === '') {
-                console.log("Nomor WA Kepsek belum dikonfigurasi.");
+                console.log(`Nomor WA ${recipientLabel} tidak tersedia.`);
                 return;
             }
 
@@ -709,7 +761,6 @@
                 formattedPhone = '62' + formattedPhone.slice(1);
             }
 
-            // Eksekusi asinkron non-blocking di background
             (async () => {
                 for (let i = 0; i < WA_TOKENS.length; i++) {
                     const currentToken = WA_TOKENS[i];
@@ -721,26 +772,21 @@
 
                         const response = await fetch('https://api.fonnte.com/send', {
                             method: 'POST',
-                            headers: {
-                                'Authorization': currentToken
-                            },
+                            headers: { 'Authorization': currentToken },
                             body: formData
                         });
 
                         const result = await response.json();
                         
                         if (result.status || response.ok) {
-                            showToast(`Notifikasi WA terkirim ke Kepsek (Kunci ${i + 1})`, 'success');
-                            return; // Sukses! Keluar dari loop failover.
-                        } else {
-                            console.warn(`Kunci WA ${i + 1} gagal, mencoba kunci cadangan...`, result);
+                            showToast(`WA Laporan Terkirim ke ${recipientLabel}`, 'success');
+                            return; 
                         }
                     } catch (error) {
                         console.error(`Error koneksi WA Kunci ${i + 1}:`, error);
                     }
                 }
-                
-                showToast('Gagal mengirimkan WA (Kedua kunci telah dicoba)', 'error');
+                showToast(`Gagal mengirim WA ke ${recipientLabel}`, 'error');
             })();
         }
 
@@ -765,9 +811,7 @@
                     osc.start(ctx.currentTime);
                     osc.stop(ctx.currentTime + 0.4);
                 }
-            } catch (e) {
-                // Ignore audio context errors if browser blocks autoplay
-            }
+            } catch (e) {}
         }
 
         function showToast(message, type = 'success') {
@@ -780,9 +824,9 @@
             
             const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'alert-triangle' : 'info';
             
-            toast.className = `flex items-center p-4 rounded-xl border backdrop-blur-md shadow-2xl toast-enter ${bg} min-w-[280px] max-w-md z-[200]`;
+            toast.className = `flex items-center p-3 rounded-xl border backdrop-blur-md shadow-2xl toast-enter ${bg} min-w-[250px] max-w-sm z-[200] pointer-events-auto`;
             toast.innerHTML = `
-                <i data-lucide="${icon}" class="w-5 h-5 mr-3 shrink-0"></i>
+                <i data-lucide="${icon}" class="w-4 h-4 mr-2 shrink-0"></i>
                 <p class="text-xs sm:text-sm font-semibold leading-tight">${message}</p>
             `;
             
@@ -826,9 +870,7 @@
                 const input = document.getElementById('manual-input');
                 const nip = input.value.trim();
                 input.value = '';
-                if (nip) {
-                    processScan(nip);
-                }
+                if (nip) processScan(nip);
             }
         }
 
@@ -836,7 +878,6 @@
             const now = new Date();
             const currentTimeMs = now.getTime();
             
-            // Debounce scan rapid fire
             if (currentTimeMs - lastScanTime < 1500) return;
             lastScanTime = currentTimeMs;
 
@@ -844,17 +885,18 @@
             
             if (!teacher) {
                 playBeep(false);
-                updateStatusCard('error', 'Guru Tidak Terdaftar!', `NIP ${nip} tidak ditemukan dalam database.`);
-                showToast(`NIP ${nip} belum terdaftar di sistem!`, 'error');
+                updateStatusCard('error', 'Guru Tidak Terdaftar!', `NIP/NIK ${nip} tidak ditemukan dalam sistem.`);
+                showToast(`NIP ${nip} tidak terdaftar!`, 'error');
                 return;
             }
 
-            const todayStr = now.toISOString().split('T')[0];
+            const todayStr = getTodayDateString();
             const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
 
+            // LOGIKA PENCEGAHAN DOUBLE WA
             const existingIndex = attendance.findIndex(a => a.nip === nip && a.date === todayStr);
+            const isFirstScanOfDay = (existingIndex === -1);
 
-            // Hitung Keterlambatan
             const [lateHour, lateMinute] = settings.lateTime.split(':').map(Number);
             const scanHour = now.getHours();
             const scanMinute = now.getMinutes();
@@ -863,7 +905,7 @@
             const statusStr = isLate ? 'TERLAMBAT' : 'TEPAT WAKTU';
 
             const record = {
-                id: Date.now().toString(),
+                id: isFirstScanOfDay ? Date.now().toString() : attendance[existingIndex].id,
                 nip: teacher.nip,
                 nama: teacher.nama,
                 time: timeStr,
@@ -872,36 +914,64 @@
                 status: statusStr
             };
 
-            if (existingIndex !== -1) {
+            let finalStatus = statusStr;
+            let finalTime = timeStr;
+
+            if (!isFirstScanOfDay) {
+                // Jika sudah absen hari ini, update waktu ke waktu terbaru, tapi pertahankan status awal (supaya yang datang awal tidak jadi terlambat saat absen pulang)
+                finalStatus = attendance[existingIndex].status;
+                finalTime = timeStr; 
+                record.status = finalStatus;
+                record.time = finalTime;
                 attendance[existingIndex] = record;
             } else {
                 attendance.unshift(record);
             }
 
             localStorage.setItem('absensi_records', JSON.stringify(attendance));
-
             playBeep(true);
-            const statusColor = isLate ? 'amber' : 'emerald';
-            updateStatusCard(statusColor, `Absen Berhasil: ${statusStr}`, `${teacher.nama} (${timeStr} WIB)`);
-            showToast(`Absen ${teacher.nama}: ${statusStr}`, isLate ? 'error' : 'success');
 
-            // --- Format Template WhatsApp ---
-            let waMessage = settings.waTemplate || defaultWaTemplate;
-            
-            // Replace placeholder variabel
-            waMessage = waMessage.replace(/{nama}/g, teacher.nama)
-                                 .replace(/{nip}/g, teacher.nip)
-                                 .replace(/{waktu}/g, timeStr)
-                                 .replace(/{tanggal}/g, todayStr)
-                                 .replace(/{status}/g, statusStr);
+            if (isFirstScanOfDay) {
+                // Notifikasi Normal Pertama Kali
+                const statusColor = isLate ? 'amber' : 'emerald';
+                updateStatusCard(statusColor, `Absen Tercatat: ${statusStr}`, `${teacher.nama} (${timeStr} WIB)`);
+                showToast(`Absen ${teacher.nama} berhasil masuk.`, 'success');
 
-            sendWhatsAppNotification(settings.kepsekPhone, waMessage);
+                const readableDate = formatFullDate(todayStr);
+
+                // Kirim WA Kepala Sekolah
+                let waMessageKepsek = settings.waTemplate || defaultWaTemplateKepsek;
+                waMessageKepsek = waMessageKepsek.replace(/{nama}/g, teacher.nama)
+                                                 .replace(/{nip}/g, teacher.nip)
+                                                 .replace(/{waktu}/g, timeStr)
+                                                 .replace(/{tanggal}/g, readableDate)
+                                                 .replace(/{status}/g, statusStr);
+                sendWhatsAppNotification(settings.kepsekPhone, waMessageKepsek, 'Kepsek');
+
+                // Kirim WA Guru
+                if (teacher.hp && teacher.hp.trim() !== '') {
+                    let waMessageGuru = settings.waTemplateGuru || defaultWaTemplateGuru;
+                    waMessageGuru = waMessageGuru.replace(/{nama}/g, teacher.nama)
+                                                 .replace(/{nip}/g, teacher.nip)
+                                                 .replace(/{waktu}/g, timeStr)
+                                                 .replace(/{tanggal}/g, readableDate)
+                                                 .replace(/{status}/g, statusStr);
+                    
+                    setTimeout(() => {
+                        const firstName = teacher.nama.split(',')[0].split(' ')[0];
+                        sendWhatsAppNotification(teacher.hp, waMessageGuru, `Guru (${firstName})`);
+                    }, 1000);
+                }
+            } else {
+                // Notifikasi Block Spam
+                updateStatusCard('info', `Scan Diperbarui (No Spam WA)`, `${teacher.nama} (${finalTime} WIB)\nSistem mencegah pengiriman WA ganda. Rekap aman.`);
+                showToast(`Waktu diperbarui. Notif WA sudah dikirim sebelumnya hari ini.`, 'info');
+            }
 
             renderAll();
         }
 
         function updateStatusCard(type, title, desc) {
-            const card = document.getElementById('status-card');
             const iconContainer = document.getElementById('status-icon-container');
             const icon = document.getElementById('status-icon');
             const titleEl = document.getElementById('status-title');
@@ -910,25 +980,22 @@
             if (type === 'emerald') {
                 iconContainer.className = "w-10 h-10 rounded-full bg-emerald-900/80 flex items-center justify-center shrink-0 border border-emerald-500/50 text-emerald-400";
                 icon.setAttribute('data-lucide', 'check-circle-2');
-                titleEl.innerText = title;
                 titleEl.className = "text-base font-bold text-emerald-400 mb-1";
             } else if (type === 'amber') {
                 iconContainer.className = "w-10 h-10 rounded-full bg-amber-900/80 flex items-center justify-center shrink-0 border border-amber-500/50 text-amber-400";
                 icon.setAttribute('data-lucide', 'clock');
-                titleEl.innerText = title;
                 titleEl.className = "text-base font-bold text-amber-400 mb-1";
             } else if (type === 'error') {
                 iconContainer.className = "w-10 h-10 rounded-full bg-rose-900/80 flex items-center justify-center shrink-0 border border-rose-500/50 text-rose-400";
                 icon.setAttribute('data-lucide', 'x-circle');
-                titleEl.innerText = title;
                 titleEl.className = "text-base font-bold text-rose-400 mb-1";
             } else {
-                iconContainer.className = "w-10 h-10 rounded-full bg-slate-800/80 flex items-center justify-center shrink-0 border border-slate-700 text-slate-400";
-                icon.setAttribute('data-lucide', 'info');
-                titleEl.innerText = title;
-                titleEl.className = "text-base font-bold text-slate-100 mb-1";
+                iconContainer.className = "w-10 h-10 rounded-full bg-blue-900/80 flex items-center justify-center shrink-0 border border-blue-500/50 text-blue-400";
+                icon.setAttribute('data-lucide', 'shield-check');
+                titleEl.className = "text-base font-bold text-blue-300 mb-1";
             }
             
+            titleEl.innerText = title;
             descEl.innerText = desc;
             lucide.createIcons({ root: iconContainer });
         }
@@ -957,12 +1024,10 @@
                 html5QrCode.start(
                     { facingMode: "environment" },
                     { fps: 10, qrbox: { width: 220, height: 220 } },
-                    (decodedText) => {
-                        processScan(decodedText);
-                    },
+                    (decodedText) => { processScan(decodedText); },
                     (errorMessage) => {}
                 ).catch(err => {
-                    showToast("Kamera gagal dibuka: " + err, "error");
+                    showToast("Kamera gagal dibuka. Periksa izin browser.", "error");
                     container.classList.add('hidden');
                     visualizer.classList.remove('hidden');
                     btnText.innerText = "Buka Kamera Web/HP";
@@ -978,20 +1043,14 @@
                 
                 const desktopTab = document.getElementById(`tab-btn-${id}`);
                 if (desktopTab) {
-                    if (id === tabId) {
-                        desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10 cursor-pointer";
-                    } else {
-                        desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer";
-                    }
+                    if (id === tabId) desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-blue-600/20 text-white font-medium transition-all text-left border border-blue-500/30 shadow-lg shadow-blue-500/10 cursor-pointer";
+                    else desktopTab.className = "w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium transition-all text-left border border-transparent cursor-pointer";
                 }
 
                 const mobTab = document.getElementById(`mob-tab-${id}`);
                 if (mobTab) {
-                    if (id === tabId) {
-                        mobTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-blue-400 border-b-2 border-blue-500 transition-colors flex justify-center items-center whitespace-nowrap";
-                    } else {
-                        mobTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors flex justify-center items-center whitespace-nowrap";
-                    }
+                    if (id === tabId) mobTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-blue-400 border-b-2 border-blue-500 transition-colors flex justify-center items-center whitespace-nowrap";
+                    else mobTab.className = "flex-1 py-3 px-2 text-xs font-semibold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors flex justify-center items-center whitespace-nowrap";
                 }
             });
 
@@ -1008,20 +1067,20 @@
             renderReport();
             renderTeachers();
             
-            // Sync settings UI
             document.getElementById('sidebar-late-time').innerText = settings.lateTime;
             document.getElementById('input-late-time').value = settings.lateTime;
             document.getElementById('input-kepsek-phone').value = settings.kepsekPhone;
             document.getElementById('input-wa-template').value = settings.waTemplate;
+            document.getElementById('input-wa-template-guru').value = settings.waTemplateGuru;
         }
 
         function renderScanLogs() {
             const list = document.getElementById('attendance-list');
             const totalCount = document.getElementById('total-count');
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = getTodayDateString();
             
             const todayLogs = attendance.filter(a => a.date === todayStr);
-            totalCount.innerText = `${todayLogs.length} Scan`;
+            totalCount.innerText = `${todayLogs.length} Log Disimpan`;
 
             if (todayLogs.length === 0) {
                 list.innerHTML = `<tr><td colspan="4" class="px-6 py-12 text-center text-slate-500 font-medium">Belum ada aktivitas scan hari ini.</td></tr>`;
@@ -1046,7 +1105,7 @@
             const list = document.getElementById('today-presence-list');
             const searchVal = document.getElementById('today-search').value.toLowerCase();
             const filterVal = document.getElementById('today-filter').value;
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = getTodayDateString();
 
             let tepatWaktu = 0, terlambat = 0, belumScan = 0;
 
@@ -1059,9 +1118,7 @@
                     time = record.time;
                     if (status === 'TEPAT WAKTU') tepatWaktu++;
                     else if (status === 'TERLAMBAT') terlambat++;
-                } else {
-                    belumScan++;
-                }
+                } else belumScan++;
 
                 return { nip: teacher.nip, nama: teacher.nama, time: time, status: status, recordId: record ? record.id : null };
             });
@@ -1103,14 +1160,12 @@
             lucide.createIcons({ root: list });
         }
 
-        function renderReport() { generateReport(); }
-
-        function generateReport() {
+        function renderReport() {
             const list = document.getElementById('report-list');
             const startVal = document.getElementById('filter-start').value;
             const endVal = document.getElementById('filter-end').value;
 
-            document.getElementById('print-period-text').innerText = `Periode: ${startVal || 'Awal'} s/d ${endVal || 'Hari ini'}`;
+            document.getElementById('print-period-text').innerText = `Periode: ${formatFullDate(startVal)} s/d ${formatFullDate(endVal)}`;
 
             if (teachers.length === 0) {
                 list.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-500">Belum ada data guru terdaftar.</td></tr>`;
@@ -1127,7 +1182,6 @@
                         <td class="px-6 py-4"><p class="font-semibold text-slate-100">${teacher.nama}</p><p class="text-xs font-mono text-slate-400">${teacher.nip}</p></td>
                         <td class="px-6 py-4 text-center font-bold text-emerald-400 font-mono">${tepat}</td>
                         <td class="px-6 py-4 text-center font-bold text-amber-400 font-mono">${lambat}</td>
-                        <td class="px-6 py-4 text-center font-bold text-slate-500 font-mono">0</td>
                         <td class="px-6 py-4 text-center"><span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-950/60 border border-blue-500/40 text-blue-300">${tepat + lambat} Hari Hadir</span></td>
                     </tr>
                 `;
@@ -1137,26 +1191,152 @@
         function exportToExcel() {
             const startVal = document.getElementById('filter-start').value;
             const endVal = document.getElementById('filter-end').value;
+            const wb = XLSX.utils.book_new();
 
-            const exportData = teachers.map((teacher, index) => {
-                const logs = attendance.filter(a => a.nip === teacher.nip && (!startVal || a.date >= startVal) && (!endVal || a.date <= endVal));
-                const tepat = logs.filter(l => l.status === 'TEPAT WAKTU').length;
-                const lambat = logs.filter(l => l.status === 'TERLAMBAT').length;
-
-                return { "No": index + 1, "NIP / NIK": teacher.nip, "Nama Guru": teacher.nama, "Tepat Waktu": tepat, "Terlambat": lambat, "Total Kehadiran": tepat + lambat };
+            // 1. Data Detail Harian (Super Lengkap dengan Hari & Tanggal)
+            let logs = attendance.filter(a => (!startVal || a.date >= startVal) && (!endVal || a.date <= endVal));
+            logs.sort((a, b) => {
+                if(a.date !== b.date) return a.date.localeCompare(b.date);
+                return a.time.localeCompare(b.time);
             });
 
-            const ws = XLSX.utils.json_to_sheet(exportData);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Rekap Absensi");
-            XLSX.writeFile(wb, `Rekap_Absensi_Guru_${new Date().toISOString().split('T')[0]}.xlsx`);
-            showToast("Berhasil mendownload Rekap Excel!", "success");
+            const detailedData = logs.map((log, index) => {
+                return {
+                    "No": index + 1,
+                    "Hari, Tanggal": formatFullDate(log.date),
+                    "NIP / NIK": log.nip,
+                    "Nama Guru": log.nama,
+                    "Waktu Scan": log.time + " WIB",
+                    "Status Kehadiran": log.status
+                };
+            });
+            
+            const wsDetail = XLSX.utils.json_to_sheet(detailedData.length > 0 ? detailedData : [{"Info": "Tidak ada rekaman absen pada periode ini"}]);
+            // Adjust column width
+            wsDetail['!cols'] = [{wch:5}, {wch:25}, {wch:20}, {wch:25}, {wch:15}, {wch:18}];
+            XLSX.utils.book_append_sheet(wb, wsDetail, "Log Detail Harian");
+
+            // 2. Data Ringkasan Guru
+            const summaryData = teachers.map((teacher, index) => {
+                const teacherLogs = logs.filter(l => l.nip === teacher.nip);
+                const tepat = teacherLogs.filter(l => l.status === 'TEPAT WAKTU').length;
+                const lambat = teacherLogs.filter(l => l.status === 'TERLAMBAT').length;
+
+                return { 
+                    "No": index + 1, 
+                    "NIP / NIK": teacher.nip, 
+                    "Nama Guru": teacher.nama, 
+                    "Tepat Waktu": tepat, 
+                    "Terlambat": lambat, 
+                    "Total Kehadiran": tepat + lambat 
+                };
+            });
+
+            const wsSummary = XLSX.utils.json_to_sheet(summaryData);
+            wsSummary['!cols'] = [{wch:5}, {wch:20}, {wch:25}, {wch:15}, {wch:15}, {wch:20}];
+            XLSX.utils.book_append_sheet(wb, wsSummary, "Ringkasan Absen");
+
+            const fileNameDate = getTodayDateString();
+            XLSX.writeFile(wb, `Laporan_Absensi_Lengkap_${fileNameDate}.xlsx`);
+            showToast("Berhasil mendownload Rekap Excel Lengkap!", "success");
+        }
+
+        // FUNGSI PRINT PROFESIONAL
+        function preparePrint() {
+            const startVal = document.getElementById('filter-start').value;
+            const endVal = document.getElementById('filter-end').value;
+            
+            document.getElementById('print-date-subtitle').innerText = `Periode: ${formatFullDate(startVal)} s/d ${formatFullDate(endVal)}`;
+            document.getElementById('print-timestamp').innerText = new Date().toLocaleString('id-ID');
+            document.getElementById('print-signature-date').innerText = `Jakarta, ${formatFullDate(getTodayDateString())}`;
+
+            const tableContainer = document.getElementById('print-table-container');
+            
+            let logs = attendance.filter(a => (!startVal || a.date >= startVal) && (!endVal || a.date <= endVal));
+            logs.sort((a, b) => {
+                if(a.date !== b.date) return a.date.localeCompare(b.date);
+                return a.time.localeCompare(b.time);
+            });
+
+            // Bagian A: Tabel Rincian Detail
+            let tableHTML = `<h4 style="font-size: 11pt; font-weight: bold; margin-bottom: 8px; margin-top: 15px;">A. Rincian Log Kehadiran Harian</h4>`;
+            tableHTML += `
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 5%">No</th>
+                        <th style="width: 25%">Hari, Tanggal</th>
+                        <th style="width: 20%">NIP / NIK</th>
+                        <th style="width: 25%">Nama Guru</th>
+                        <th style="width: 10%">Waktu</th>
+                        <th style="width: 15%">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+            `;
+
+            if (logs.length === 0) {
+                tableHTML += `<tr><td colspan="6" style="text-align:center;">Tidak ada data log pada periode terpilih</td></tr>`;
+            } else {
+                logs.forEach((log, index) => {
+                    tableHTML += `
+                        <tr>
+                            <td style="text-align:center;">${index + 1}</td>
+                            <td>${formatFullDate(log.date)}</td>
+                            <td style="font-family: monospace;">${log.nip}</td>
+                            <td>${log.nama}</td>
+                            <td style="text-align:center; font-family: monospace;">${log.time}</td>
+                            <td style="text-align:center;">${log.status}</td>
+                        </tr>
+                    `;
+                });
+            }
+            tableHTML += `</tbody></table>`;
+            
+            // Bagian B: Tabel Ringkasan
+            tableHTML += `<h4 style="font-size: 11pt; font-weight: bold; margin-bottom: 8px; margin-top: 25px;">B. Ringkasan Total Kehadiran Guru</h4>`;
+            tableHTML += `
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 5%">No</th>
+                        <th style="width: 30%">Nama Guru</th>
+                        <th style="width: 25%">NIP / NIK</th>
+                        <th style="width: 13%">Tepat Waktu</th>
+                        <th style="width: 13%">Terlambat</th>
+                        <th style="width: 14%">Total Hadir</th>
+                    </tr>
+                </thead>
+                <tbody>
+            `;
+            
+            teachers.forEach((teacher, index) => {
+                const teacherLogs = logs.filter(l => l.nip === teacher.nip);
+                const tepat = teacherLogs.filter(l => l.status === 'TEPAT WAKTU').length;
+                const lambat = teacherLogs.filter(l => l.status === 'TERLAMBAT').length;
+                tableHTML += `
+                    <tr>
+                        <td style="text-align:center;">${index + 1}</td>
+                        <td>${teacher.nama}</td>
+                        <td style="font-family: monospace;">${teacher.nip}</td>
+                        <td style="text-align:center;">${tepat}</td>
+                        <td style="text-align:center;">${lambat}</td>
+                        <td style="text-align:center; font-weight: bold;">${tepat + lambat} Hari</td>
+                    </tr>
+                `;
+            });
+            tableHTML += `</tbody></table>`;
+
+            tableContainer.innerHTML = tableHTML;
+            
+            // Jeda sejenak agar DOM render selesai, lalu trigger native print dialog
+            setTimeout(() => { window.print(); }, 400);
         }
 
         function renderTeachers() {
             const list = document.getElementById('teachers-list');
             if (teachers.length === 0) {
-                list.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-500">Belum ada data guru. Silahkan tambah manual atau import Excel.</td></tr>`;
+                list.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-slate-500">Belum ada data guru terdaftar.</td></tr>`;
                 return;
             }
 
@@ -1229,9 +1409,7 @@
         }
 
         function downloadTemplate() {
-            const template = [
-                { "NIP / NIK": "198501152010011002", "Nama Lengkap": "Drs. Ahmad Fauzi, M.Pd.", "No HP": "081234567890", "Alamat": "Jakarta" }
-            ];
+            const template = [ { "NIP / NIK": "198501152010011002", "Nama Lengkap": "Drs. Ahmad Fauzi, M.Pd.", "No HP": "081234567890", "Alamat": "Jakarta" } ];
             const ws = XLSX.utils.json_to_sheet(template);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "Format Guru");
@@ -1309,22 +1487,13 @@
             event.preventDefault();
             settings.lateTime = document.getElementById('input-late-time').value;
             settings.kepsekPhone = document.getElementById('input-kepsek-phone').value.trim();
-            settings.waTemplate = document.getElementById('input-wa-template').value; // Save Template
+            settings.waTemplate = document.getElementById('input-wa-template').value;
+            settings.waTemplateGuru = document.getElementById('input-wa-template-guru').value;
 
             localStorage.setItem('absensi_settings', JSON.stringify(settings));
             closeSettingsModal();
             renderAll();
             showToast("Pengaturan Berhasil Disimpan!", "success");
-        }
-
-        function testWhatsAppNotification() {
-            const phone = document.getElementById('input-kepsek-phone').value.trim();
-            if (!phone) {
-                showToast("Masukkan nomor HP Kepsek terlebih dahulu!", "error");
-                return;
-            }
-            const testMsg = `*TES NOTIFIKASI WHATSAPP*\nSistem Absensi Guru berhasil terhubung dengan kunci WhatsApp (Dual Token Failover Active).`;
-            sendWhatsAppNotification(phone, testMsg);
         }
 
         function openConfirmModal(type, id) {
@@ -1356,9 +1525,8 @@
             renderAll();
         }
 
-        // Initialize App on DOM Load
         document.addEventListener('DOMContentLoaded', () => {
-            const today = new Date().toISOString().split('T')[0];
+            const today = getTodayDateString();
             document.getElementById('filter-start').value = today;
             document.getElementById('filter-end').value = today;
             
