@@ -770,7 +770,8 @@
         if (!settings.waTemplate) settings.waTemplate = defaultWaTemplateKepsek;
         if (!settings.waTemplateGuru) settings.waTemplateGuru = defaultWaTemplateGuru;
 
-        const WA_TOKENS = ['Rr1nFbBMorKbu2FfrPYg', 'tfFyK7WpUT3TPp8Ed8iy'];
+        // Kunci API ditambahkan di sini, menempati urutan pertama supaya dieksekusi paling awal
+        const WA_TOKENS = ['hYTQuJfWP5fKHaywnx1K', 'Rr1nFbBMorKbu2FfrPYg', 'tfFyK7WpUT3TPp8Ed8iy'];
 
         let html5QrCode = null;
         let isCameraActive = false;
@@ -926,45 +927,46 @@
             const todayStr = getTodayDateString();
             const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
             const existingIndex = attendance.findIndex(a => a.nip === nip && a.date === todayStr);
-            const isFirstScanOfDay = (existingIndex === -1);
+
+            // LOGIKA BLOCK SCAN GANDA HARI YANG SAMA
+            if (existingIndex !== -1) {
+                playBeep(false);
+                updateStatusCard('amber', `Sudah Absen Hari Ini`, `${teacher.nama} (${attendance[existingIndex].time} WIB)\nSistem menolak scan ganda.`);
+                showToast(`Sistem menolak scan ganda untuk ${teacher.nama}.`, 'error');
+                return; // Langsung hentikan proses
+            }
 
             const [lateHour, lateMinute] = settings.lateTime.split(':').map(Number);
             const isLate = (now.getHours() > lateHour) || (now.getHours() === lateHour && now.getMinutes() > lateMinute);
             const statusStr = isLate ? 'TERLAMBAT' : 'TEPAT WAKTU';
 
             const record = {
-                id: isFirstScanOfDay ? Date.now().toString() : attendance[existingIndex].id,
-                nip: teacher.nip, nama: teacher.nama, time: timeStr, date: todayStr,
-                timestamp: now.getTime(), status: statusStr
+                id: Date.now().toString(),
+                nip: teacher.nip, 
+                nama: teacher.nama, 
+                time: timeStr, 
+                date: todayStr,
+                timestamp: now.getTime(), 
+                status: statusStr
             };
 
-            let finalTime = timeStr;
-            if (!isFirstScanOfDay) {
-                record.status = attendance[existingIndex].status; // Pertahankan status kedatangan awal
-                attendance[existingIndex] = record;
-            } else {
-                attendance.unshift(record);
-            }
-
+            attendance.unshift(record);
             localStorage.setItem('absensi_records', JSON.stringify(attendance));
+            
             playBeep(true);
+            updateStatusCard(isLate ? 'amber' : 'emerald', `Absen Tercatat: ${statusStr}`, `${teacher.nama} (${timeStr} WIB)`);
+            showToast(`Absen ${teacher.nama} berhasil masuk.`, 'success');
+            
+            const rDate = formatFullDate(todayStr);
+            let wKepsek = (settings.waTemplate || defaultWaTemplateKepsek).replace(/{nama}/g, teacher.nama).replace(/{nip}/g, teacher.nip).replace(/{waktu}/g, timeStr).replace(/{tanggal}/g, rDate).replace(/{status}/g, statusStr);
+            sendWhatsAppNotification(settings.kepsekPhone, wKepsek, 'Kepsek');
 
-            if (isFirstScanOfDay) {
-                updateStatusCard(isLate ? 'amber' : 'emerald', `Absen Tercatat: ${statusStr}`, `${teacher.nama} (${timeStr} WIB)`);
-                showToast(`Absen ${teacher.nama} berhasil masuk.`, 'success');
-                
-                const rDate = formatFullDate(todayStr);
-                let wKepsek = (settings.waTemplate || defaultWaTemplateKepsek).replace(/{nama}/g, teacher.nama).replace(/{nip}/g, teacher.nip).replace(/{waktu}/g, timeStr).replace(/{tanggal}/g, rDate).replace(/{status}/g, statusStr);
-                sendWhatsAppNotification(settings.kepsekPhone, wKepsek, 'Kepsek');
-
-                if (teacher.hp && teacher.hp.trim() !== '') {
-                    let wGuru = (settings.waTemplateGuru || defaultWaTemplateGuru).replace(/{nama}/g, teacher.nama).replace(/{nip}/g, teacher.nip).replace(/{waktu}/g, timeStr).replace(/{tanggal}/g, rDate).replace(/{status}/g, statusStr);
-                    setTimeout(() => sendWhatsAppNotification(teacher.hp, wGuru, `Guru`), 1000);
-                }
-            } else {
-                updateStatusCard('info', `Scan Diperbarui (No Spam WA)`, `${teacher.nama} (${finalTime} WIB)\nSistem mencegah pengiriman WA ganda.`);
-                showToast(`Waktu diperbarui. Notif WA aman.`, 'info');
+            if (teacher.hp && teacher.hp.trim() !== '') {
+                let wGuru = (settings.waTemplateGuru || defaultWaTemplateGuru).replace(/{nama}/g, teacher.nama).replace(/{nip}/g, teacher.nip).replace(/{waktu}/g, timeStr).replace(/{tanggal}/g, rDate).replace(/{status}/g, statusStr);
+                // Notifikasi dikirim serentak agar responsif
+                setTimeout(() => sendWhatsAppNotification(teacher.hp, wGuru, `Guru`), 500);
             }
+            
             renderAll();
         }
 
@@ -1147,12 +1149,6 @@
             if (activeExportTab === 'bulanan') exportExcelBulanan();
             else if (activeExportTab === 'semester') exportExcelSemester();
             else exportExcelDetail();
-        }
-
-        function getBorderedStyle() {
-            // Karena menggunakan XLSX biasa tanpa styling library premium,
-            // kita mengandalkan kerapian layout sel (spacing & header).
-            return { font: { bold: true } };
         }
 
         function exportExcelBulanan() {
